@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete your ObraTracker account</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --bg: #fafaf9;
+      --card: #ffffff;
+      --accent: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      background: var(--card);
+    }
+    h1 {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin: 0 0 0.35rem;
+    }
+    h2 {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    p, li { font-size: 1.02rem; }
+    .meta { color: var(--muted); margin-top: 0; }
+    a { color: var(--accent); }
+    ol, ul { padding-left: 1.2rem; }
+    li + li { margin-top: 0.35rem; }
+    .steps {
+      border: 1px solid var(--line);
+      background: #fff7ed;
+      padding: 0.35rem 1rem 0.85rem;
+      margin: 1.25rem 0 0;
+    }
+    .steps h2 { margin-top: 0.7rem; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Delete your ObraTracker account</h1>
+    <p class="meta">ObraTracker by Softlogic · Android package <code>app.softlogic.sitetracker</code></p>
+
+    <p>This page is how you ask Softlogic to delete your ObraTracker account and the personal data tied to it. ObraTracker is the construction progress and labor-hours app.</p>
+
+    <div class="steps">
+      <h2>Steps to request deletion</h2>
+      <ol>
+        <li>Send an email to <a href="mailto:info@softlogic.app?subject=Delete%20my%20ObraTracker%20account">info@softlogic.app</a> with the subject “Delete my ObraTracker account”.</li>
+        <li>Send it from the email address you use to sign in to ObraTracker.</li>
+        <li>In the message, include that sign-in email and state that you want your ObraTracker account deleted.</li>
+        <li>We reply to confirm the request is from the account holder. If we cannot match the message to an account, we will ask you to write again from the sign-in address.</li>
+        <li>After we confirm it, we delete the account. You will not be able to sign in with it after that.</li>
+      </ol>
+      <p>We complete a confirmed deletion within 30 days. We do not keep the deleted account for an extra period after that.</p>
+    </div>
+
+    <h2>What we delete</h2>
+    <p>When we delete your account, we delete:</p>
+    <ul>
+      <li>Your sign-in (email and password) in Firebase Authentication</li>
+      <li>Your ObraTracker profile: your name, email address, phone number if you stored one, and your company memberships</li>
+    </ul>
+    <p>Uninstalling the app, signing out, or asking Google Play for a refund does not delete this data. Use the steps above.</p>
+
+    <h2>What we keep</h2>
+    <p>ObraTracker stores a company’s job records for the people who still work on that job. Deleting your personal account does not delete the company’s workspace. We keep:</p>
+    <ul>
+      <li>Projects, tasks, schedules, progress readings, and hours</li>
+      <li>Photos attached to progress readings</li>
+      <li>Worker names and contact details that an administrator entered for the crew</li>
+      <li>The identifier of who recorded a progress entry or hour log, when that entry is part of the company’s history</li>
+      <li>A Google Sheet your organization linked, because that file stays in your organization’s Google account</li>
+    </ul>
+    <p>Those records stay until a company administrator asks us to delete them, or until that company asks us to delete the whole workspace. There is no automatic expiry.</p>
+    <p>App usage statistics collected by Firebase Analytics are not stored under your name. They follow Google’s analytics retention settings and are not removed as part of deleting one account. Google Play keeps its own record of the app purchase; we cannot delete that.</p>
+
+    <h2>Delete some data and keep your account</h2>
+    <p>You can ask us to delete some of your data without deleting your ObraTracker account. Email <a href="mailto:info@softlogic.app?subject=Delete%20some%20of%20my%20ObraTracker%20data">info@softlogic.app</a> from your sign-in address, keep the subject “Delete some of my ObraTracker data”, and name what you want removed. For example:</p>
+    <ul>
+      <li>The phone number on your profile</li>
+      <li>Photos you attached to a progress reading</li>
+    </ul>
+    <p>A company administrator can use the same address to ask us to remove selected project records, a worker’s contact details, or an entire company workspace. We will not delete another person’s account, or the company’s job records, unless someone authorized for that company asks us to.</p>
+    <p>We complete a confirmed partial-deletion request within 30 days. Data you did not ask us to remove stays for as long as the account or the company workspace is in use.</p>
+
+    <h2>Contact</h2>
+    <p>Softlogic<br>
+    ObraTracker<br>
+    Email: <a href="mailto:info@softlogic.app">info@softlogic.app</a></p>
+    <p>The full privacy policy is at <a href="https://softlogic.app/privacy-policy-site-tracker.html">https://softlogic.app/privacy-policy-site-tracker.html</a>.</p>
+
+    <footer>
+      Softlogic provides this page so ObraTracker users can request account and data deletion.
+    </footer>
+  </main>
+</body>
+</html>
