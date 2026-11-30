@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>2.4 Diálogos</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"></head>
+<body><div class="app"><div class="body"><div data-c="nav" data-on="Bandeja"></div><main class="main"></main>
+<div class="ovl">
+<div class="card dlg" data-f="recategorizar"><h2 class="h2" style="font-size:18px">Recategorizar</h2><p class="muted" style="margin:0">Martín Acosta · Adm. Solymar</p>
+<div class="col" style="gap:6px" data-f="lista-categorias">
+<label class="opt"><input type="radio" name="c" class="chk"><span class="pill p-urg">Urgencias</span></label>
+<label class="opt"><input type="radio" name="c" class="chk" checked><span class="pill p-blu">Compras y envíos</span></label>
+<label class="opt"><input type="radio" name="c" class="chk"><span class="pill p-pur">Subscripciones</span><span class="muted" style="margin-left:auto;font-size:12px">Actual</span></label>
+<label class="opt"><input type="radio" name="c" class="chk"><span class="pill p-grn">Seguimiento</span></label>
+<label class="opt"><input type="radio" name="c" class="chk"><span class="pill p-gry">Otros</span></label>
+<label class="opt"><input type="radio" name="c" class="chk"><span class="pill" style="border:1px dashed #8A939D;color:#3A4450;padding:2px 8px">Sin categoría</span></label></div>
+<p class="callout cy" data-f="aviso-cola">La conversación queda sin responsable y se reasigna según la matriz.</p>
+<div class="foot"><a href="#" class="btn">Cancelar</a><a href="#" class="btn btnp">Recategorizar</a></div></div>
+<div class="card dlg" data-f="traspasar"><h2 class="h2" style="font-size:18px">Traspasar</h2><p class="muted" style="margin:0">Martín Acosta · Subscripciones · Adm. Solymar</p>
+<div data-f="nota-traspaso"><label class="lbl">Nota para quien la reciba (opcional)</label><textarea class="inp">Le pasé el link nuevo, falta confirmar el pago.</textarea></div>
+<p class="callout cy">La conversación queda sin responsable y se asigna al siguiente usuario conectado de la matriz.</p>
+<div class="foot"><a href="#" class="btn">Cancelar</a><a href="#" class="btn btnp">Traspasar</a></div></div>
+<div class="card dlg" data-f="cerrar"><h2 class="h2" style="font-size:18px">Cerrar conversación</h2><p style="margin:0;line-height:1.45">¿Cerrar la conversación con <strong>Martín Acosta</strong>? Si escribe de nuevo se abre una conversación nueva, con este historial visible.</p>
+<p class="callout cg" data-f="seguimiento-se-mantiene">El seguimiento programado para Rocco (13/11 10:00) se mantiene.</p>
+<p class="muted" style="margin:0;font-size:13px" data-f="cierre-automatico">Las conversaciones también se cierran solas tras 3 días sin actividad (se cambia en Ajustes).</p>
+<div class="foot"><a href="#" class="btn">Cancelar</a><a href="#" class="btn btnp">Cerrar conversación</a></div></div>
+</div></div></div><script src="chrome.js"></script></body></html>

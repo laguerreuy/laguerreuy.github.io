@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"></head><body><div class="app"><div data-c="header"></div><div class="body"><div data-c="nav" data-on="Directorio"></div><main class="main">
+<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 class="h1">Directorio</h1><p class="muted" style="margin:4px 0 0">Familias de todos los sistemas</p></div>
+<span class="row"><a href="#" class="btn" data-f="google">Contactos de Google <span style="font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#1F4A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center">4</span></a>
+<a href="#" class="btn btnp" data-f="nueva"><i data-i="plus"></i>Nueva familia</a></span></div>
+<div class="card" style="padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<label style="flex:1 1 320px;position:relative" data-f="buscar"><span style="position:absolute;left:12px;top:13px;color:#55606C"><i data-i="search" data-s="18"></i></span><input class="inp" type="search" placeholder="Familia, mascota, N.º de ficha, teléfono, email o dirección" style="padding-left:38px"></label>
+<span class="row" style="gap:8px" data-f="filtros"><button class="chip">Con subscripción</button><button class="chip">Con deuda</button><button class="chip">De baja</button><button class="chip">Excluidos de automáticos</button><button class="chip">Derivados</button><button class="chip">Hospitalizados</button></span>
+<select class="inp" style="min-height:36px;font-size:13px;width:auto" data-f="filtro-derivante"><option>Veterinaria derivante: todas</option></select></div>
+<div class="card" style="overflow-x:auto"><table class="tbl" style="min-width:1000px"><thead><tr><th data-f="col-familia">Familia</th><th>Contacto principal</th><th data-f="col-mascotas">Mascotas · N.º de ficha</th><th>Subscripción</th><th data-f="col-derivantes">Derivantes</th><th data-f="col-alertas">Alertas</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main></div></div>
+<script>
+var o='<span class="pill p-out">',R=[
+['Fam. Acosta','Martín Acosta','099 214 330','<a href="#">Rocco</a> <span class="muted mono" style="font-size:12px">#4710</span>, <a href="#">Nina</a> <span class="muted mono" style="font-size:12px">#4711</span>','Plan familiar','<span class="muted">—</span>','<span class="pill p-red">Pago atrasado</span><span class="pill p-red">Mantiene deuda</span><span class="pill p-blu">Hospitalizado</span>'],
+['Fam. Fernández','Diego Fernández','098 765 102','<a href="#">Mora</a> <span class="muted mono" style="font-size:12px">#5120</span>','Plan individual',o+'Vet. del Parque</span>'+o+'Clínica Malvín Norte</span>',''],
+['Fam. Gómez','Valentina Gómez','094 118 900','<a href="#">Simba</a> <span class="muted mono" style="font-size:12px">#4821</span> · Toby (fallecida)','Plan individual',o+'Vet. del Parque</span>','<span class="pill p-pur">En dos familias</span>'],
+['Fam. Martínez','Roberto Martínez','092 404 551','Luna <span class="muted mono" style="font-size:12px">sin N.º</span>','—','<span class="muted">—</span>','<span class="pill p-gry">De baja</span>'],
+['Fam. Pérez','Carolina Pérez','099 870 233','Simón, Kira, Lola','Plan familiar','<span class="muted">—</span>',''],
+['Fam. Rodríguez','Lucía Rodríguez','091 552 774','Toby','Plan individual','<span class="muted">—</span>','<span class="pill p-gry">Excluida de automáticos</span>']];
+document.getElementById('tb').innerHTML=R.map(function(r,i){return '<tr><td><a href="#" style="font-weight:600;text-decoration:none;font-size:15px">'+r[0]+'</a></td><td>'+r[1]+'<span class="muted mono" style="display:block;font-size:13px">'+r[2]+'</span></td><td'+(i==0?' data-f="ficha-clinica"':'')+'>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="row" style="gap:6px">'+r[5]+'</span></td><td><span class="row" style="gap:6px">'+r[6]+'</span></td></tr>';}).join('');
+</script><script src="chrome.js"></script></body></html>

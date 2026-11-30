@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>2.8 Mensajes programados</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"></head>
+<body><div class="app"><div data-c="header"></div><div class="body"><div data-c="nav" data-on="Programados"></div><main class="main">
+<div><h1 class="h1">Mensajes programados</h1><p class="muted" style="margin:4px 0 0">Todos los envíos automáticos pendientes de todos los sistemas: seguimientos, recordatorios de pago, recordatorios de agenda, informes clínicos y partes de hospitalización.</p></div>
+<nav style="display:flex;gap:4px;border-bottom:1px solid #DDE2E8" data-f="pestanas"><a href="#" class="tab tabon">Pendientes · 42</a><a href="#" class="tab">Enviados y fallidos</a></nav>
+<div class="card" data-f="filtros" style="padding:12px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"><div><label class="lbl">Tipo</label><select class="inp"><option>Todos</option></select></div><div><label class="lbl">Fechas</label><select class="inp"><option>Próximos 30 días</option></select></div><div><label class="lbl">Familia</label><input class="inp" type="search" placeholder="Buscar familia"></div><div><label class="lbl">Programado por</label><select class="inp"><option>Todos</option></select></div></div>
+<div data-f="lote" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;border-radius:10px;background:#0B6E66;color:#FFFFFF"><strong>2 seleccionados</strong><button class="btn" style="min-height:36px;color:#B42318">Cancelar seleccionados</button></div>
+<div class="card" style="overflow-x:auto"><table class="tbl" style="min-width:1080px"><thead><tr><th><input type="checkbox" class="chk"></th><th data-f="col-envio">Envío</th><th data-f="col-tipo">Tipo</th><th>Familia y mascota</th><th>Destinatario</th><th>Plantilla</th><th data-f="col-origen">Origen</th><th data-f="col-por">Programado por</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</main></div></div>
+<script src="chrome.js"></script>
+<script>
+var R=[['13/11 10:00','Seguimiento','p-grn','Fam. Acosta','Rocco','Martín Acosta','Post consulta general','Conversación','Leo Aguerre',0,'Ver chat'],
+['14/11 10:00','Seguimiento','p-grn','Fam. Fernández','Mora','Diego Fernández','Post cirugía · día 2','Ficha de la mascota','Tanya',0,'Ver chat'],
+['15/11 09:00','Recordatorio de pago','p-pur','Fam. Acosta','Rocco, Nina','Martín Acosta','Pago · 5 días de atraso','Subscripción','Sistema',1,'Ver chat'],
+['hoy 18:00','Parte de hospitalización','p-blu','Fam. Acosta','Rocco','Martín Acosta','Parte de hospitalización','Internación · Box 2','Sistema',0,'Abrir origen'],
+['15/11 09:00','Recordatorio de pago','p-pur','Fam. Rodríguez','—','Lucía Rodríguez','Pago · 5 días de atraso','Subscripción','Sistema',1,'Ver chat'],
+['16/11 15:30','Informe clínico','','Fam. Gómez','Mía','Valentina Gómez · email a Vet. del Parque','Informe clínico','Entrada clínica','Dra. Pereira',0,'Abrir origen'],
+['19/11 10:00','Seguimiento','p-grn','Fam. Martínez','Luna','Roberto Martínez','Control vacuna','Panel de seguimientos','Lucas Méndez',0,'Ver chat'],
+['22/11 09:00','Recordatorio de agenda','p-gry','Fam. Acosta','Nina','Martín Acosta','Recordatorio de agenda','Turno 23/11 9:00','Sistema',0,'Abrir origen']];
+document.getElementById('tb').innerHTML=R.map(function(r,i){return '<tr'+(r[9]?' style="background:#F2F8F7"':'')+'><td><input type="checkbox" class="chk"'+(r[9]?' checked':'')+'></td><td class="mono">'+r[0]+'</td><td><span class="pill '+r[2]+'"'+(r[2]?'':' style="background:#FFF4D6;color:#7A5300"')+'>'+r[1]+'</span></td><td><strong>'+r[3]+'</strong><span class="muted" style="display:block;font-size:13px">'+r[4]+'</span></td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td><td'+(r[8]==='Sistema'?' class="muted"':'')+'>'+r[8]+'</td><td style="white-space:nowrap;text-align:right"'+(i===0?' data-f="acciones-fila"':'')+'><a href="#" class="btn">Editar</a> <button class="btn btnd">Cancelar</button> <a href="#" class="btn">'+r[10]+'</a></td></tr>';}).join('');
+</script></body></html>

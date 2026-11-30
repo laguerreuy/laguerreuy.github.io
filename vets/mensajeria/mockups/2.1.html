@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>2.1 Bandeja de conversaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"></head>
+<body><div class="app"><div data-c="header"></div><div class="body"><div data-c="nav" data-on="Bandeja"></div><main class="main">
+<div class="card" style="padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<span class="row" style="gap:6px" data-f="filtros-rapidos"><button class="chip chipon">Mías</button><button class="chip">Sin responsable</button><button class="chip">Todas</button></span>
+<span style="width:1px;height:24px;background:#DDE2E8;margin:0 4px"></span>
+<span class="row" style="gap:6px" data-f="filtros-llamadas"><button class="chip">Llamadas perdidas</button><button class="chip">Sin devolver</button></span>
+<span class="row" style="gap:6px;flex:1 1 360px;flex-wrap:nowrap" data-f="filtros-otros"><select class="inp" style="min-height:36px;width:auto;font-size:13px"><option>Categoría: todas</option></select><select class="inp" style="min-height:36px;width:auto;font-size:13px"><option>Número: todos</option></select><input class="inp" type="search" placeholder="Nombre, familia, mascota o teléfono" style="min-height:36px;font-size:13px"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section class="card" style="flex:1 1 320px;max-width:100%;overflow:hidden" data-c="list" data-sel="1"></section>
+<section class="card" style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:14px 16px;border-bottom:1px solid #E4E8ED;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div class="col" style="gap:6px" data-f="conv-encabezado"><h2 class="h2" style="font-size:18px">Laura Silva <span class="muted" style="font-weight:400;font-size:14px">· Fam. Acosta · <span class="mono">098 556 721</span></span></h2>
+<span class="row" style="gap:6px"><span class="pill pn"><span class="dot" style="background:#1F4A8A"></span>Clínico Solymar</span><span class="pill p-red">Llamada perdida</span><span class="pill p-grn">Devuelta</span><span style="font-size:13px;color:#3A4450">Asignada a Tanya</span></span></div>
+<span class="row"><a href="#" class="btn">Recategorizar</a><a href="#" class="btn">Traspasar</a><button class="btn" data-f="marcar-devuelta"><i data-i="check"></i>Marcar devuelta</button><a href="#" class="btn" data-f="crear-visita">Crear visita de urgencia</a><a href="#" class="btn">Cerrar</a></span></div>
+<div class="chat" style="min-height:460px">
+<p style="align-self:center;margin:0;font-size:12px;font-weight:600;color:#3A4450">Conversación anterior · cerrada el 27/11 · <a href="#">ver historial</a></p>
+<div class="sep">Llamada perdida · 30/11</div>
+<div class="col" style="gap:10px" data-f="registro-llamada">
+<div class="call"><span style="color:#B42318"><i data-i="phonex" data-s="20"></i></span><span class="col"><strong>Llamada perdida por línea</strong><span class="muted" style="font-size:13px">A Clínico Solymar desde 098 556 721 · sonó 25 s</span></span><span class="muted mono" style="font-size:11px;margin-left:8px">09:12</span></div>
+<div class="call"><span style="color:#B42318"><i data-i="phonex" data-s="20"></i></span><span class="col"><strong>Llamada perdida por línea</strong><span class="muted" style="font-size:13px">Segundo intento · sonó 31 s</span></span><span class="muted mono" style="font-size:11px;margin-left:8px">09:14</span></div></div>
+<p class="ev" data-f="evento-alerta">Alerta enviada a los conectados de Clínico Solymar · asignada a Tanya por la matriz · 09:12</p>
+<div class="bout" style="background:#F1ECFA" data-f="mensaje-llamada"><span style="font-size:12px;font-weight:700;color:#4A2F8A">Automático · llamada perdida</span><p style="margin-top:4px">Hola, vimos que nos llamaste a [VETERINARIA]. Te devolvemos la llamada a la brevedad. Si es una urgencia, llamá al [TELÉFONO DE URGENCIAS].</p><span class="ts">09:12 · texto configurable en Ajustes</span></div>
+<div class="note" data-f="nota"><span class="row" style="justify-content:space-between"><span class="nh">Nota interna · Tanya</span><span style="font-size:11px;font-weight:600;color:#5E4800">No visible para el cliente</span></span><p style="margin:4px 0 0;line-height:1.45">La llamo cuando termine con la urgencia.</p></div>
+<div class="bout" style="max-width:78%;display:flex;gap:10px;align-items:center" data-f="llamada-devuelta"><span style="color:#08524C"><i data-i="phoneout" data-s="20"></i></span><span class="col"><strong style="color:#08524C">Llamada devuelta · Tanya</strong><span class="muted" style="font-size:13px">Desde el teléfono de Clínico Solymar · 3 min 40 s · detectada automáticamente</span></span><span class="muted mono" style="font-size:11px;margin-left:8px">09:21</span></div>
+<p class="ev">Devuelta en 9 min · queda en curso hasta que se cierre</p></div>
+<div style="border-top:1px solid #E4E8ED;padding:12px 16px;display:flex;flex-direction:column;gap:10px" data-f="pie">
+<div class="row" style="justify-content:space-between"><div class="seg" style="min-width:240px"><button class="on">Al cliente</button><button style="color:#5E4800">Nota interna</button></div><span class="row" style="gap:6px"><button class="chip">Link de pago</button><button class="chip">Horarios</button><button class="chip">Envíos</button></span></div>
+<div style="display:flex;gap:8px;align-items:flex-end"><button class="btn ib"><i data-i="clip" data-s="18"></i></button><textarea class="inp" style="min-height:44px;flex:1" placeholder="Escribí un mensaje al cliente"></textarea><button class="btn ib"><i data-i="mic" data-s="18"></i></button><button class="btn btnp" style="min-height:44px">Enviar</button></div></div></section>
+<aside class="card fam" data-f="familia" style="flex:1 1 280px;max-width:100%;padding:16px;display:flex;flex-direction:column;gap:14px" data-c="fam"></aside></div>
+</main></div></div><script src="chrome.js"></script></body></html>

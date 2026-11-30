@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"></head><body>
+<div class="app"><div data-c="header"></div><div class="body"><div data-c="nav" data-on="Ajustes"></div><main class="main">
+<h1 class="h1">Ajustes</h1>
+<div class="row" style="border-bottom:1px solid #DDE2E8;gap:0"><span class="tab">General y agenda</span><span class="tab tabon">Catálogos</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section class="card sec" style="flex:1 1 320px" data-f="boxes"><div class="row" style="justify-content:space-between"><h2 class="h2">Boxes o jaulas</h2><button class="btn btns"><i data-i="plus"></i>Agregar</button></div>
+<div style="overflow-x:auto"><table class="tbl" style="font-size:13px"><thead><tr><th>Nombre</th><th>Tipo</th><th>Activo</th><th></th></tr></thead><tbody id="bx"></tbody></table></div></section>
+<section class="card sec" style="flex:1 1 420px" data-f="parametros"><div class="row" style="justify-content:space-between"><h2 class="h2">Parámetros de monitoreo</h2><button class="btn btns"><i data-i="plus"></i>Agregar</button></div>
+<div style="overflow-x:auto"><table class="tbl" style="font-size:13px"><thead><tr><th>Nombre</th><th>Unidad</th><th></th></tr></thead><tbody id="pm"></tbody></table></div></section></div></main></div></div>
+<script>
+var E='<td><button class="btn btns">Editar</button></td>';
+document.getElementById('bx').innerHTML=[['Box 1','Perros'],['Box 2','Gatos'],['Box 3','Perros'],['Box 4','Gatos'],['Box 5','Perros'],['Box 6','Perros'],['Aislamiento','Infecciosos']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>Sí</td>'+E+'</tr>';}).join('');
+document.getElementById('pm').innerHTML=[['Temperatura','°C'],['Frecuencia cardíaca','lpm'],['Glicemia','mg/dL'],['Hematocrito','%'],['Dolor','0–10']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td>'+E+'</tr>';}).join('');
+</script><script src="chrome.js"></script></body></html>
