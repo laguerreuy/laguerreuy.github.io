@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planificar · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .plan { display: grid; grid-template-columns: 420px 1fr; width: 100%; height: 100%; }
+    .visit { display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--mid); align-items: start; }
+    .visit:hover { background: #FAFAFA; }
+    .visit .t { font-weight: 700; font-size: 13px; }
+    .visit .a { font-size: 12px; color: var(--ink-2); }
+    .visit .m { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+    .visit .w { font-family: var(--mono); font-size: 11px; color: var(--ink-2); display: inline-flex; gap: 4px; align-items: center; }
+    .params { border-left: 1px solid var(--high); border-right: 0; }
+    .param { padding: 14px 0; border-bottom: 1px solid var(--mid); display: flex; align-items: center; gap: 12px; }
+    .param:last-child { border-bottom: 0; }
+    .param .t { font-weight: 500; }
+    .param .s { font-size: 12px; color: var(--ink-3); }
+    .veh { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--gris); }
+    .veh + .veh { margin-top: 8px; }
+    .veh.off { opacity: .5; }
+    .vh { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: 6px; font-family: var(--mono); font-size: 10px; font-weight: 700; border: 1.5px solid; }
+    .vhcard { border-radius: var(--r-md); border: 1px solid var(--high); overflow: hidden; cursor: pointer; transition: box-shadow .15s; }
+    .vhcard + .vhcard { margin-top: 10px; }
+    .vhcard:hover { box-shadow: var(--shadow); }
+    .vhcard.sel { border-color: transparent; box-shadow: 0 0 0 2px var(--ink-c), var(--shadow); }
+    .vhcard .hd { display: grid; grid-template-columns: 6px 1fr auto; gap: 12px; padding: 12px 14px 12px 0; }
+    .vhcard .bar { border-radius: 0 3px 3px 0; }
+    .vhcard .fx { display: none; border-top: 1px solid var(--mid); background: #FCFCFC; }
+    .vhcard.sel .fx { display: block; }
+    .fxrow { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 8px 14px; font-size: 12px; border-bottom: 1px solid var(--mid); }
+    .fxrow:last-child { border-bottom: 0; }
+    .fxsq { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; color: #fff; }
+    .fxsq .ic { width: 12px; height: 12px; }
+    .fxsq .ic svg { stroke-width: 3; }
+    .visit.rp { box-shadow: inset 3px 0 0 var(--replan); }
+    .rpinfo { font-size: 11px; color: var(--replan); font-weight: 500; margin-top: 4px; display: flex; gap: 5px; align-items: center; }
+    .rpinfo .ic { width: 12px; height: 12px; }
+    .overflow { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--high); margin-bottom: 12px; cursor: pointer; user-select: none; transition: border-color .15s, background .15s; }
+    .overflow.on { border-color: #000; background: #FAFAFA; }
+    .overflow .check { margin-top: 1px; }
+    .overflow .t { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .overflow .n { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+    .overflow .sv { width: 20px; height: 20px; border-radius: 6px; background: var(--lima); display: inline-grid; place-items: center; }
+    .overflow .sv svg { width: 10px; height: 11px; fill: #000; }
+    .overflow .est { display: none; margin-top: 8px; font-size: 12px; }
+    .overflow.on .est { display: flex; }
+    .fxrow { grid-template-columns: 18px 22px 1fr auto; }
+    .fxrow.skip .fxsq { opacity: .35; }
+    .fxrow.skip .nm { text-decoration: line-through; color: var(--ink-3); }
+    .fxhead { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 12px; border-bottom: 1px solid var(--mid); background: #F6F6F6; }
+    .fxhead .toggle { transform: scale(.8); margin-right: -6px; }
+    .ovl { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: repeating-linear-gradient(135deg, #596AFE14 0 6px, #C6E6001F 6px 12px); font-size: 12px; flex-wrap: wrap; }
+    .ovl .sel-opt { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #fff; border: 1px solid var(--high); font-weight: 500; }
+    .vh.pick { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px currentColor; }
+    .vh.not { opacity: .4; text-decoration: line-through; }
+    .vhnote { font-size: 11px; color: var(--ink-3); }
+    .keysq { width: 16px; height: 16px; border-radius: 5px; background: #000; display: inline-block; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="planificar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs"><a href="rutas.html">Rutas</a> / Nueva planificación</div>
+        <h1>Planificar jueves 26/11</h1>
+      </div>
+      <span class="spacer"></span>
+      <div class="stepper">
+        <div class="step done"><span class="b"><i data-icon="check" class="xs"></i></span><span class="l">Visitas</span></div>
+        <span class="step-line done"></span>
+        <div class="step on"><span class="b">2</span><span class="l">Flota y reglas</span></div>
+        <span class="step-line"></span>
+        <div class="step"><span class="b">3</span><span class="l">Resultado</span></div>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost"><i data-icon="x" class="sm"></i>Descartar</button>
+    </header>
+
+    <section class="content flush">
+      <div class="plan">
+        <div class="panel">
+          <div class="panel-head" style="padding-bottom:0">
+            <div class="underline-tabs" id="ptabs">
+              <button data-tab="base" class="on">Rutas base <span class="n">3</span></button>
+              <button data-tab="visits">Visitas <span class="n">64</span></button>
+              <button data-tab="rules">Flota y reglas</button>
+            </div>
+          </div>
+
+          <!-- Tab: ventanas + rutas base -->
+          <div class="panel-body tabpane" data-pane="base" style="padding:16px 20px">
+            <div class="row"><h3 class="h-section" style="font-size:16px">Ventanas horarias</h3><span class="spacer"></span><button class="btn btn-text" style="font-size:13px"><i data-icon="edit" class="sm"></i>Editar zonas</button></div>
+            <div class="subtle" style="font-size:12px;margin:2px 0 14px">Cada ventana horaria tiene una ruta base con visitas fijas (lugar y hora fijos). Al optimizar, las visitas del día se insertan en la ruta base de su zona.</div>
+            <div id="vhcards"></div>
+            <div class="row subtle" style="font-size:12px;margin-top:14px;gap:8px"><i data-icon="truck" class="sm"></i><span>Las <span class="mono">5</span> visitas fuera de zona y el excedente van a <b style="color:#000">2 rutas libres</b> (Martín, Andrés).</span></div>
+          </div>
+
+          <!-- Tab: visits -->
+          <div class="tabpane" data-pane="visits" style="display:none;flex:1;min-height:0;flex-direction:column">
+            <div style="padding:14px 20px;border-bottom:1px solid var(--mid)">
+              <div class="row" style="margin-bottom:12px">
+                <div class="pill-tabs">
+                  <button class="on">Sin asignar <span class="n">64</span></button>
+                  <button>Asignadas <span class="n">87</span></button>
+                </div>
+                <span class="spacer"></span>
+                <button class="icon-btn" title="Importar Excel"><i data-icon="upload"></i></button>
+                <button class="icon-btn" title="Nueva visita" style="background:#000;color:var(--lima)"><i data-icon="plus"></i></button>
+              </div>
+              <label class="input filled"><i data-icon="search" class="sm"></i><input placeholder="Filtrar por cliente, dirección o tracking"></label>
+              <div class="row" style="margin-top:12px;justify-content:space-between">
+                <span class="row" style="gap:10px"><span class="check partial"></span><span style="font-weight:500">52 de 64 seleccionadas</span></span>
+                <button class="btn btn-text" style="font-size:13px"><i data-icon="filter" class="sm"></i>Filtros</button>
+              </div>
+            </div>
+            <div class="panel-body" id="visits"></div>
+          </div>
+
+          <!-- Tab: fleet + rules -->
+          <div class="panel-body tabpane" data-pane="rules" style="display:none;padding:16px 20px">
+            <div class="row" style="margin:0 0 8px"><span class="meta">Flota disponible</span><span class="spacer"></span><span class="subtle" style="font-size:12px">5 de 6 · <span class="mono">4.050 kg</span></span></div>
+            <div id="fleet"></div>
+            <div class="meta" style="margin:24px 0 4px">Reglas de optimización</div>
+            <div class="param"><div style="flex:1"><div class="t">Objetivo</div><div class="s">Qué priorizar al armar las rutas</div></div></div>
+            <div class="pill-tabs" style="width:100%;display:flex">
+              <button class="on" style="flex:1">Tiempo</button><button style="flex:1">Distancia</button><button style="flex:1">Vehículos</button>
+            </div>
+            <div class="param"><div style="flex:1"><div class="t">Respetar rutas base</div><div class="s">No mover visitas fijas ni sus horarios</div></div><span class="toggle on"></span></div>
+            <div class="param"><div style="flex:1"><div class="t">Respetar ventanas horarias</div><div class="s">Insertar cada visita en la ruta de su zona. Si cae en dos ventanas, decide la optimización salvo que se elija una</div></div><span class="toggle on"></span></div>
+            <div class="param"><div style="flex:1"><div class="t">Balancear carga</div><div class="s">Repartir visitas entre conductores</div></div><span class="toggle on"></span></div>
+            <div class="param"><div style="flex:1"><div class="t">Volver al depósito</div><div class="s">Cierra la ruta en el punto de inicio</div></div><span class="toggle on"></span></div>
+            <div class="param">
+              <div style="flex:1"><div class="t">Tiempo de servicio</div><div class="s">Minutos por parada</div></div>
+              <span class="input" style="width:84px;height:38px"><input class="mono" value="6" style="text-align:right"><span style="font-size:12px">min</span></span>
+            </div>
+          </div>
+
+          <div class="panel-foot">
+            <div class="highlight" style="padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+              <div><div class="meta" style="font-size:10px">Visitas</div><div class="mono accent" style="font-size:20px;font-weight:700">52</div></div>
+              <div><div class="meta" style="font-size:10px">Fijas</div><div class="mono accent" style="font-size:20px;font-weight:700" id="f-fixed">13</div></div>
+              <div><div class="meta" style="font-size:10px">Rutas</div><div class="mono accent" style="font-size:20px;font-weight:700">3<span style="font-size:12px"> base</span></div></div>
+            </div>
+            <div class="overflow" id="overflow">
+              <span class="check" id="ov-check"></span>
+              <div style="flex:1">
+                <div class="t"><span class="sv" id="ov-mark"></span>Sugerir desbordar a Savia</div>
+                <div class="n">Solicitar a Savia el transporte de los viajes que no pueda resolver con mi propia flota.</div>
+                <div class="est row" style="gap:8px"><span class="chip lime" style="height:22px"><span class="mono">6</span> visitas sin capacidad</span><span class="subtle">se proponen a Savia al optimizar</span></div>
+              </div>
+            </div>
+            <a class="btn btn-primary btn-lg btn-block" href="rutas.html"><i data-icon="zap"></i>Optimizar</a>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div id="map" style="height:100%">
+          <div class="map-overlay map-chips">
+            <span class="chip on">Todas · <span class="mono">64</span></span>
+            <span class="chip"><span class="tbadge pickup" style="width:18px;height:18px"><i data-icon="pickup"></i></span>Retiros · <span class="mono" id="c-pick">19</span></span>
+            <span class="chip"><span class="tbadge delivery" style="width:18px;height:18px"><i data-icon="delivery"></i></span>Entregas · <span class="mono" id="c-del">45</span></span>
+            <span class="chip"><span class="rpbadge" style="width:18px;height:18px"><i data-icon="refresh"></i></span>Replanificadas · <span class="mono" id="c-rp">7</span></span>
+            <span class="chip"><span class="rdot" style="background:var(--error)"></span>Prioritarias · <span class="mono">8</span></span>
+            <span class="chip" style="box-shadow:var(--shadow),inset 0 0 0 2px #000"><i data-icon="layers" class="sm"></i>Ventanas horarias<span class="toggle on" style="transform:scale(.8);margin-right:-6px"></span></span>
+          </div>
+          <div class="map-overlay map-legend" style="align-items:center">
+            <span class="row" style="gap:7px"><span class="brand-mark" style="width:18px;height:18px;border-radius:5px;background:#000"></span>Depósito</span>
+            <span class="row" style="gap:7px"><span class="keysq fxsq" style="background:#4453D9;width:18px;height:18px;border-radius:5px"><i data-icon="lock"></i></span>Visita fija · hora</span>
+            <span class="row" style="gap:7px"><span style="width:22px;height:0;border-top:2px dashed #6F8200;display:inline-block"></span>Zona de ventana</span>
+            <span class="row" style="gap:7px"><span style="width:18px;height:14px;border-radius:4px;display:inline-block;background:repeating-linear-gradient(45deg,#596AFE55 0 3px,#C6E60066 3px 6px)"></span>Zona compartida</span>
+            <span class="row" style="gap:7px"><span class="tbadge pickup" style="width:18px;height:18px"><i data-icon="pickup"></i></span>Retiro</span>
+            <span class="row" style="gap:7px"><span class="tbadge delivery" style="width:18px;height:18px"><i data-icon="delivery"></i></span>Entrega</span>
+            <span class="row" style="gap:7px"><span class="tbadge rp pickup" style="width:18px;height:18px"><i data-icon="pickup"></i></span><span class="tbadge rp delivery" style="width:18px;height:18px"><i data-icon="delivery"></i></span>Replanificada (falló antes)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  let selWin = 'VH-1';
+  const winById = {};
+  S.windows.forEach(function (w) { winById[w.id] = w; });
+  function vhChip(id) {
+    const w = winById[id];
+    if (!w) return '<span class="vh" style="color:var(--ink-3);border-color:var(--high)">Fuera de zona</span>';
+    return '<span class="vh" style="color:' + w.ink + ';border-color:' + w.ink + ';background:' + w.hex + '1F">' + w.id + '</span>';
+  }
+  document.getElementById('c-pick').textContent = S.unassigned.filter(function (v) { return v.type === 'pickup'; }).length;
+  document.getElementById('c-rp').textContent = S.unassigned.filter(function (v) { return v.replan; }).length;
+  document.getElementById('c-del').textContent = S.unassigned.filter(function (v) { return v.type === 'delivery'; }).length;
+  // Visits that fall in two overlapping ventanas: the first one was assigned by hand, the rest are left to the optimizer
+  const multi = S.unassigned.filter(function (v) { return v.vhs.length > 1 && !v.replan; });
+  if (multi[0]) multi[0].vhPick = multi[0].vhs[1];
+  const vlist = multi.slice(0, 1).concat(S.unassigned.filter(function (v) { return multi.indexOf(v) < 0; }).slice(0, 4))
+    .concat(multi.slice(1)).concat(S.unassigned.filter(function (v) { return multi.indexOf(v) < 0; }).slice(4, 30 - multi.length));
+  function vhChips(v) {
+    if (v.vhs.length < 2) return vhChip(v.vh);
+    if (v.vhPick) return v.vhs.map(function (id) { return id === v.vhPick ? vhChip(id).replace('class="vh"', 'class="vh pick"').replace('>' + id, '>' + UI.icon('check', 'xs') + id) : vhChip(id).replace('class="vh"', 'class="vh not"'); }).join('') +
+      '<span class="vhnote">Entra en 2 ventanas · elegida a mano</span>';
+    return v.vhs.map(vhChip).join('') + '<span class="vhnote">Entra en 2 ventanas · decide la optimización</span>';
+  }
+  document.getElementById('visits').innerHTML = vlist.map(function (v, i) {
+    const on = i % 7 !== 3;
+    return '<div class="visit' + (v.replan ? ' rp' : '') + '">' +
+      '<span class="check' + (on ? ' on' : '') + '" style="margin-top:2px"></span>' +
+      '<div><div class="t">' + v.client + '</div><div class="a">' + v.addr + ' · ' + v.contact + '</div>' +
+      (v.replan ? '<div class="rpinfo">' + UI.icon('refresh') + 'Replanificada · intento ' + v.replan.attempt + ' de 3 · falló el ' + v.replan.failedOn + ' (' + v.replan.reason.label.toLowerCase() + ')</div>' : '') +
+      '<div class="m">' + UI.typeTag(v.type) + (v.replan ? '<span class="tag replan">' + UI.icon('refresh', 'xs') + 'Replanificada</span>' : '') +
+      (v.window ? '<span class="w">' + UI.icon('clock', 'xs') + v.window + '</span>' : '<span class="w subtle">Sin ventana</span>') +
+      '<span class="w">' + UI.icon('weight', 'xs') + v.weight.toFixed(1) + ' kg</span>' +
+      vhChips(v) +
+      (v.priority ? '<span class="chip failed" style="height:20px;font-size:11px">Prioritaria</span>' : '') +
+      '</div></div>' +
+      '<span class="mono subtle" style="font-size:11px">' + v.id + '</span></div>';
+  }).join('');
+
+  const fleet = S.routes.map(function (r) {
+    return '<div class="veh"><span class="check on"></span>' +
+      '<span class="kpi-icon" style="width:32px;height:32px;background:#000;color:var(--lima)">' + UI.icon('truck', 'sm') + '</span>' +
+      '<span style="flex:1"><div style="font-weight:700;font-size:13px">' + r.driver + '</div><div class="subtle mono" style="font-size:11px">' + r.plate + ' · ' + r.vehicle + '</div></span>' +
+      '<span class="mono" style="font-size:12px;font-weight:700">' + r.cap + '<span class="subtle" style="font-weight:400"> kg</span></span></div>';
+  }).join('') +
+    '<div class="veh off"><span class="check"></span><span class="kpi-icon" style="width:32px;height:32px;background:var(--high);color:var(--ink-2)">' + UI.icon('truck', 'sm') + '</span>' +
+    '<span style="flex:1"><div style="font-weight:700;font-size:13px">Sin conductor</div><div class="subtle mono" style="font-size:11px">SBQ 2087 · No disponible</div></span>' +
+    '<span class="mono" style="font-size:12px;font-weight:700">900<span class="subtle" style="font-weight:400"> kg</span></span></div>';
+  document.getElementById('fleet').innerHTML = fleet;
+
+  function vhCards() {
+    document.getElementById('vhcards').innerHTML = S.baseRoutes.map(function (b) {
+      const w = b.window;
+      const toInsert = S.unassigned.filter(function (v) { return v.vh === w.id; }).length;
+      // Overlap with other ventanas: which ones share part of the zone and how many visits fall in both
+      const shared = {};
+      S.unassigned.forEach(function (v) { if (v.vhs.length > 1 && v.vhs.indexOf(w.id) >= 0) v.vhs.forEach(function (o) { if (o !== w.id) shared[o] = (shared[o] || 0) + 1; }); });
+      const ovl = Object.keys(shared).map(function (o) {
+        return '<div class="ovl">' + UI.icon('layers', 'xs') + '<span>Comparte zona con ' + vhChip(o) + ' · <b class="mono">' + shared[o] + '</b> visitas en las dos</span>' +
+          '<span class="spacer"></span><span class="sel-opt">Decide la optimización ' + UI.icon('chevD', 'xs') + '</span></div>';
+      }).join('');
+      const skipIdx = 1;
+      const fixed = '<div class="fxhead"><b style="flex:1">Visitas fijas de hoy</b><span class="subtle">Hacer la ruta base hoy</span><span class="toggle on"></span></div>' +
+        b.stops.map(function (s, i) {
+        const skip = w.id === 'VH-1' && i === skipIdx;
+        return '<div class="fxrow' + (skip ? ' skip' : '') + '"><span class="check' + (skip ? '' : ' on') + '"></span><span class="fxsq" style="background:' + w.ink + '">' + UI.icon('lock') + '</span>' +
+          '<span style="min-width:0"><div class="nm" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + s.client + '</div>' +
+          '<div class="subtle" style="font-size:11px">' + (skip ? 'Se omite hoy' : s.addr + ' · ' + s.freq) + '</div></span>' +
+          '<b class="mono"' + (skip ? ' style="color:var(--ink-3)"' : '') + '>' + s.time + '</b></div>';
+      }).join('');
+      return '<div class="vhcard' + (w.id === selWin ? ' sel' : '') + '" data-id="' + w.id + '" style="--ink-c:' + w.ink + '">' +
+        '<div class="hd"><span class="bar" style="background:' + w.hex + '"></span>' +
+        '<div><div class="row" style="gap:8px">' + vhChip(w.id) + '<b>' + w.label + '</b></div>' +
+        '<div class="row" style="gap:10px;margin-top:6px"><span class="mono" style="font-weight:700;font-size:15px">' + w.slot + '</span><span class="subtle mono" style="font-size:11px">CP ' + w.zips + '</span></div>' +
+        '<div class="row" style="gap:8px;margin-top:8px;font-size:12px"><span class="avatar sm" style="width:22px;height:22px;font-size:9px">' + b.ini + '</span>' +
+        '<span><b>' + b.name + '</b> · <span class="mono subtle">' + b.plate + '</span></span></div>' +
+        '<div class="row" style="gap:6px;margin-top:8px;font-size:12px"><span class="chip outline" style="height:22px">' + UI.icon('lock', 'xs') + '<span class="mono">' + b.stops.length + '</span> fijas</span>' +
+        '<span class="chip lime" style="height:22px">' + UI.icon('plus', 'xs') + '<span class="mono">' + toInsert + '</span> a insertar</span></div>' + ovl + '</div>' +
+        '<span class="subtle" style="padding-top:2px">' + UI.icon(w.id === selWin ? 'chevU' : 'chevD', 'sm') + '</span></div>' +
+        '<div class="fx">' + fixed + '</div></div>';
+    }).join('');
+    document.querySelectorAll('.vhcard').forEach(function (c) {
+      c.addEventListener('click', function () { selWin = selWin === c.dataset.id ? null : c.dataset.id; vhCards(); drawMap(); });
+    });
+  }
+
+  function drawMap() {
+    const m = document.getElementById('map');
+    m.querySelectorAll('svg.map-svg, .map-ctrl, .map-scale').forEach(function (n) { n.remove(); });
+    SaviaMap.render(m, { unassigned: S.unassigned, windows: S.windows, baseRoutes: S.baseRoutes, highlightWindow: selWin });
+  }
+  document.getElementById('f-fixed').textContent = S.baseRoutes.reduce(function (n, b) { return n + b.stops.length; }, 0) - 1; // one fixed visit is skipped today
+  document.querySelectorAll('#ptabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#ptabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.tabpane').forEach(function (p) { p.style.display = p.dataset.pane === b.dataset.tab ? (p.dataset.pane === 'visits' ? 'flex' : 'block') : 'none'; });
+    });
+  });
+  document.getElementById('ov-mark').innerHTML = UI.MARK;
+  document.getElementById('overflow').addEventListener('click', function () {
+    const on = this.classList.toggle('on');
+    document.getElementById('ov-check').classList.toggle('on', on);
+  });
+  vhCards();
+  drawMap();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

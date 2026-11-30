@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desborde a Savia · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+    .note { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: var(--r-md); background: #000; color: #fff; margin-bottom: 16px; font-size: 13px; }
+    .note .sv { width: 30px; height: 30px; border-radius: 9px; background: var(--lima); display: grid; place-items: center; flex: none; }
+    .note .sv svg { width: 13px; height: 15px; fill: #000; }
+    .note .btn { margin-left: auto; }
+    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 16px; align-items: start; }
+    .table tbody tr { cursor: pointer; }
+    .table td.id { white-space: nowrap; }
+    .table td.id b { font-family: var(--mono); color: var(--violeta); }
+    .svcode { font-family: var(--mono); font-size: 11px; font-weight: 700; background: var(--lima); color: #000; border-radius: 5px; padding: 1px 6px; display: inline-block; margin-top: 4px; }
+    .steps { display: flex; gap: 3px; margin-top: 6px; }
+    .steps i { width: 18px; height: 5px; border-radius: 3px; background: var(--high); display: block; }
+    .steps i.on { background: #000; }
+    .steps i.cur { background: var(--violeta); }
+    .steps i.bad { background: var(--error); }
+    .origin { font-size: 12px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+    .origin .ic { width: 14px; height: 14px; color: var(--ink-3); }
+    .side .hd { padding: 18px 20px 14px; border-bottom: 1px solid var(--mid); }
+    .side .bd { padding: 14px 20px 18px; }
+    .side .minimap { height: 150px; border-radius: 12px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; font-size: 12px; margin: 14px 0 4px; }
+    .facts .l { color: var(--ink-3); font-size: 11px; }
+    .facts b { font-size: 13px; }
+    .tl-item { padding-bottom: 12px; grid-template-columns: 28px 1fr; gap: 12px; }
+    .tl-item::before { left: 13px; top: 30px; }
+    .tl-dot { width: 28px; height: 28px; }
+    .tl-dot .ic { width: 14px; height: 14px; }
+    .tl-t { font-size: 13px; padding-top: 3px; }
+    .tl-item.todo .tl-dot { color: var(--outline); }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="desborde"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Operación</div>
+        <h1>Desborde a Savia</h1>
+      </div>
+      <span class="spacer"></span>
+      <div class="pill-tabs"><button>Hoy</button><button class="on">7 días</button><button>30 días</button></div>
+      <button class="btn btn-ghost"><i data-icon="download" class="sm"></i>Exportar</button>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content">
+      <div class="note"><span class="sv" id="svmark"></span><span>Envíos que delegaste a Savia porque tu flota no los podía cubrir. La solicitud y la gestión se hacen en Savia; acá ves el estado de cada uno, actualizado por Savia.</span>
+        <button class="btn btn-sm" style="background:#1A1A1A;color:#fff;border:1px solid #2A2A2A"><i data-icon="external" class="sm"></i>Abrir Savia</button></div>
+
+      <div class="grid kpis">
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--violeta);color:#fff"><i data-icon="navigation"></i></span><div><div class="v" id="k-live">0</div><div class="l">En curso</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--success-c);color:var(--success)"><i data-icon="check"></i></span><div><div class="v" id="k-done">0</div><div class="l">Entregados</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--error-c);color:var(--error)"><i data-icon="xcircle"></i></span><div><div class="v" id="k-fail">0</div><div class="l">Fallidos</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--lima);color:#000"><i data-icon="dollar"></i></span><div><div class="v" id="k-cost">$ 0</div><div class="l">Costo · 7 días</div></div></div>
+      </div>
+
+      <div class="wrap">
+        <div class="card" style="overflow-x:auto">
+          <div style="padding:0 20px"><div class="underline-tabs" id="tabs"></div></div>
+          <table class="table">
+            <thead><tr><th>Envío</th><th>Cliente / motivo</th><th>Solicitado</th><th>Estado en Savia</th><th>ETA</th><th>Costo</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="card side" id="side"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  const items = S.overflow;
+  const ST = {
+    requested: ['pending', 'Solicitado', 1], accepted: ['programmed', 'Aceptado', 2], picked: ['deposit', 'Retirado', 3],
+    route: ['route', 'En reparto', 4], done: ['done', 'Entregado', 5], failed: ['failed', 'Visita fallida', 4],
+  };
+  const ORIGIN_ICON = { capacity: 'weight', failed: 'refresh', manual: 'user' };
+  const LIVE = ['requested', 'accepted', 'picked', 'route'];
+  let tab = 'all';
+  let sel = items.find(function (o) { return o.state === 'route'; }).id;
+  const money = function (n) { return '$ ' + n.toLocaleString('es-UY'); };
+  document.getElementById('svmark').innerHTML = UI.MARK;
+  document.getElementById('k-live').textContent = items.filter(function (o) { return LIVE.indexOf(o.state) >= 0; }).length;
+  document.getElementById('k-done').textContent = items.filter(function (o) { return o.state === 'done'; }).length;
+  document.getElementById('k-fail').textContent = items.filter(function (o) { return o.state === 'failed'; }).length;
+  document.getElementById('k-cost').textContent = money(items.reduce(function (a, o) { return a + o.cost; }, 0));
+
+  function chip(o) { const s = ST[o.state]; return '<span class="chip ' + s[0] + '"><span class="d"></span>' + s[1] + '</span>'; }
+  function steps(o) {
+    const n = ST[o.state][2];
+    let h = '';
+    for (let i = 1; i <= 5; i++) h += '<i class="' + (o.state === 'failed' && i === n ? 'bad' : i < n || (o.state === 'done' && i === n) ? 'on' : i === n ? 'cur' : '') + '"></i>';
+    return '<span class="steps">' + h + '</span>';
+  }
+  function rows() {
+    return items.filter(function (o) {
+      if (tab === 'live') return LIVE.indexOf(o.state) >= 0;
+      if (tab === 'done') return o.state === 'done';
+      if (tab === 'failed') return o.state === 'failed';
+      return true;
+    });
+  }
+  function tabs() {
+    const c = { all: items.length, live: 0, done: 0, failed: 0 };
+    items.forEach(function (o) { if (LIVE.indexOf(o.state) >= 0) c.live++; else c[o.state]++; });
+    document.getElementById('tabs').innerHTML = [['all', 'Todos'], ['live', 'En curso'], ['done', 'Entregados'], ['failed', 'Fallidos']].map(function (t) {
+      return '<button data-t="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + ' <span class="n">' + c[t[0]] + '</span></button>';
+    }).join('');
+    document.querySelectorAll('#tabs button').forEach(function (b) {
+      b.addEventListener('click', function () { tab = b.dataset.t; const r = rows(); if (!r.some(function (o) { return o.id === sel; })) sel = r.length ? r[0].id : null; draw(); });
+    });
+  }
+  function table() {
+    document.getElementById('rows').innerHTML = rows().map(function (o) {
+      const eta = o.state === 'done' ? '<span class="mono" style="font-weight:700;color:var(--success)">' + o.doneAt + '</span><div class="sub">entregado</div>'
+        : o.state === 'failed' ? '<span class="subtle">—</span>'
+        : '<span class="mono" style="font-weight:700">' + o.eta + '</span><div class="sub mono">' + o.window + '</div>';
+      return '<tr class="' + (o.id === sel ? 'sel' : '') + '" data-id="' + o.id + '">' +
+        '<td class="id"><b>' + o.id + '</b><div class="row" style="gap:6px;margin-top:4px"><span class="svcode" style="margin:0">' + o.sv + '</span>' + UI.typeTag(o.type) + '</div></td>' +
+        '<td><div class="strong">' + o.client + '</div><div class="sub">' + o.addr + '</div><span class="origin" style="margin-top:3px">' + UI.icon(ORIGIN_ICON[o.origin]) + o.originLabel + '</span></td>' +
+        '<td class="mono" style="white-space:nowrap;font-size:13px"><b>' + o.date + '</b> ' + o.requested + '</td>' +
+        '<td style="white-space:nowrap">' + chip(o) + steps(o) + '</td>' +
+        '<td style="white-space:nowrap">' + eta + '</td>' +
+        '<td class="mono" style="white-space:nowrap;font-weight:700">' + money(o.cost) + '</td></tr>';
+    }).join('');
+    document.querySelectorAll('#rows tr').forEach(function (tr) { tr.addEventListener('click', function () { sel = tr.dataset.id; draw(); }); });
+  }
+  function side() {
+    const el = document.getElementById('side');
+    const o = items.find(function (x) { return x.id === sel; });
+    if (!o) { el.innerHTML = '<div class="bd subtle">Sin envíos en esta vista.</div>'; return; }
+    const n = ST[o.state][2];
+    const k = function (i) { return o.state === 'failed' && i === 4 ? 'fail' : i < n || o.state === 'done' ? 'done' : i === n ? 'on' : 'todo'; };
+    const tl = [
+      ['send', 'Solicitado a Savia', o.date + ' ' + o.requested + ' · ' + o.originLabel.toLowerCase()],
+      ['check', 'Aceptado por Savia', n >= 2 ? 'Servicio ' + o.service.toLowerCase() : 'Esperando confirmación'],
+      ['warehouse', 'Retirado en Depósito Central', n >= 3 ? o.pieces + ' bultos · ' + o.weight + ' kg' : 'Pendiente'],
+      [o.state === 'failed' ? 'xcircle' : 'navigation', o.state === 'failed' ? 'Visita fallida' : 'En reparto', n >= 4 ? (o.state === 'failed' ? o.failReason + ' · Savia reintenta mañana' : o.svDriver + ' · conductor Savia') : 'Pendiente'],
+      ['flag', o.type === 'pickup' ? 'Retirado en destino' : 'Entregado', o.state === 'done' ? o.date + ' ' + o.doneAt : 'ETA ' + o.eta],
+    ].map(function (s, i) {
+      return '<div class="tl-item ' + k(i + 1) + '"><span class="tl-dot">' + UI.icon(s[0]) + '</span><div><div class="tl-t">' + s[1] + '</div><div class="tl-s">' + s[2] + '</div></div></div>';
+    }).join('');
+    el.innerHTML = '<div class="hd"><div class="row"><span class="mono" style="font-weight:700;font-size:17px">' + o.id + '</span>' + UI.typeTag(o.type) + '<span class="spacer"></span>' + chip(o) + '</div>' +
+      '<div class="row" style="gap:8px;margin-top:6px"><span class="svcode" style="margin:0">' + o.sv + '</span><span class="subtle" style="font-size:12px">código de seguimiento Savia</span></div>' +
+      '<div style="font-weight:700;margin-top:10px">' + o.client + '</div><div class="subtle" style="font-size:12px">' + o.addr + ' · ' + o.contact + '</div></div>' +
+      '<div class="bd"><div class="minimap" id="mm"></div>' +
+      '<div class="facts"><div><div class="l">Motivo del desborde</div><b>' + o.originLabel + '</b></div><div><div class="l">Servicio</div><b>' + o.service + '</b></div>' +
+      '<div><div class="l">Carga</div><b class="mono">' + o.pieces + ' bultos · ' + o.weight + ' kg</b></div><div><div class="l">Costo</div><b class="mono">' + money(o.cost) + '</b></div></div>' +
+      '<div class="meta" style="margin:16px 0 10px">Estado en Savia</div><div class="tl">' + tl + '</div>' +
+      '<div class="row" style="gap:8px;margin-top:14px"><button class="btn btn-dark btn-sm" style="flex:1">' + UI.icon('external', 'sm') + 'Ver en Savia</button><button class="btn btn-ghost btn-sm" style="flex:1">' + UI.icon('copy', 'sm') + 'Copiar link de seguimiento</button></div></div>';
+    SaviaMap.render(document.getElementById('mm'), { focusStop: o, controls: false, labels: false, view: [o.x - 170, o.y - 80, 340, 160], fit: 'slice' });
+  }
+  function draw() { tabs(); table(); side(); }
+  draw();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

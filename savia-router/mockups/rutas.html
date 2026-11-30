@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rutas · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .layout { display: grid; grid-template-columns: 440px 1fr; width: 100%; height: 100%; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 16px 18px; margin: 16px 16px 4px; }
+    .summary .v { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--lima); }
+    .summary .meta { font-size: 10px; color: var(--on-dark-muted); }
+    .rcard { margin: 10px 16px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--high); overflow: hidden; cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+    .rcard:hover { box-shadow: var(--shadow); }
+    .rcard.sel { border-color: transparent; box-shadow: 0 0 0 2px var(--violeta), var(--shadow); }
+    .rcard-h { display: grid; grid-template-columns: 6px 1fr auto; gap: 14px; padding: 14px 16px 14px 0; }
+    .rcard-h .route-swatch { border-radius: 0 3px 3px 0; }
+    .stats { display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+    .stats b { font-family: var(--mono); color: #000; }
+    .cap { margin-top: 10px; font-size: 11px; }
+    .cap .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .cap svg { display: block; width: 100%; height: 54px; overflow: visible; }
+    .grp { margin-top: 5px; border-left: 2px solid #F2A900; padding-left: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .grp .gi { display: flex; align-items: center; gap: 6px; font-size: 12px; min-width: 0; white-space: nowrap; }
+    .grp .gi b { overflow: hidden; text-overflow: ellipsis; }
+    .grp .gi .mono { font-size: 10px; color: var(--ink-3); }
+    .grp .gh { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8A6100; }
+    .stops { border-top: 1px solid var(--mid); background: #FCFCFC; display: none; }
+    .rcard.sel .stops { display: block; }
+    .stop { display: grid; grid-template-columns: 18px 26px 1fr auto; gap: 10px; padding: 9px 16px; align-items: center; border-bottom: 1px solid var(--mid); font-size: 13px; }
+    .stop:last-child { border-bottom: 0; }
+    .stop .g { color: var(--outline); }
+    .stop .eta { font-family: var(--mono); font-weight: 700; font-size: 12px; text-align: right; }
+    .stop .win { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+    .stop.fixed { background: #F7F8FF; }
+    .rnum { position: relative; }
+    .rnum.sq { border-radius: 8px; }
+    .rnum .lk { position: absolute; right: -6px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+    .rnum .lk .ic { width: 9px; height: 9px; }
+    .rnum .st { position: absolute; left: -6px; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .rnum .st .ic { width: 10px; height: 10px; color: #F2A900; }
+    .rnum .st .ic svg { fill: currentColor; stroke: none; }
+    .place { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #8A6100; }
+    .place .ic { width: 12px; height: 12px; color: #F2A900; }
+    .place .ic svg { fill: currentColor; stroke: none; }
+    .fixtime { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: #fff; background: #000; border-radius: 5px; padding: 1px 5px; }
+    .fixtime .ic { width: 9px; height: 9px; }
+    .mapkey { left: 16px; top: 16px; }
+    .depot-row { display: grid; grid-template-columns: 18px 26px 1fr auto; gap: 10px; padding: 9px 16px; align-items: center; font-size: 13px; border-bottom: 1px solid var(--mid); }
+    .depot-row .rnum { background: #000; color: var(--lima); border-radius: 8px; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="rutas"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Planificación <span class="mono">#PL-1126-A</span> · optimizada hace 2 min</div>
+        <h1>Rutas · jueves 26/11</h1>
+      </div>
+      <span class="spacer"></span>
+      <div class="pill-tabs"><button class="on">Mapa</button><button>Cronograma</button><button>Tabla</button></div>
+      <button class="btn btn-ghost"><i data-icon="download" class="sm"></i>Exportar</button>
+      <a class="btn btn-primary" href="monitoreo.html"><i data-icon="send" class="sm"></i>Enviar a conductores</a>
+    </header>
+
+    <section class="content flush">
+      <div class="layout">
+        <div class="panel">
+          <div class="panel-body">
+            <div class="highlight summary">
+              <div><div class="meta">Rutas</div><div class="v">5</div></div>
+              <div><div class="meta">Visitas</div><div class="v" id="s-visits">87</div></div>
+              <div><div class="meta">Distancia</div><div class="v"><span id="s-km">214</span><span style="font-size:12px"> km</span></div></div>
+            </div>
+            <div class="row" style="padding:10px 18px 2px;font-size:12px" >
+              <span class="subtle">Ordenadas por salida · arrastrá una parada para cambiar el orden</span>
+            </div>
+            <div id="cards"></div>
+            <div style="height:16px"></div>
+          </div>
+        </div>
+        <div id="map" style="height:100%">
+          <div class="map-overlay map-key mapkey">
+            <span><span class="tbadge pickup"><i data-icon="pickup"></i></span>Retiro</span>
+            <span><span class="tbadge delivery"><i data-icon="delivery"></i></span>Entrega</span>
+            <span><span class="starbadge"><i data-icon="star"></i></span>Lugar conocido</span>
+            <span><span class="lockbadge"><i data-icon="lock"></i></span>Visita fija (ruta base)</span>
+          </div>
+          <div class="map-overlay map-legend" id="legend"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  let selected = 'R-02';
+  document.getElementById('s-visits').textContent = S.totals.visits;
+  document.getElementById('s-km').textContent = S.totals.km;
+
+  function cards() {
+    document.getElementById('cards').innerHTML = S.routes.map(function (r) {
+      const ch = loadChart(r);
+      const stops = '<div class="depot-row"><span></span><span class="rnum">' + UI.icon('warehouse', 'xs') + '</span><span><b>Salida</b> · Depósito Central</span><span class="mono" style="font-weight:700;font-size:12px">' + r.startH + '</span></div>' +
+        r.stops.map(function (s) {
+          return '<div class="stop' + (s.fixed ? ' fixed' : '') + '"><span class="g">' + (s.fixed ? UI.icon('lock', 'sm') : UI.icon('grip', 'sm')) + '</span>' +
+            '<span class="rnum' + (s.fixed ? ' sq' : '') + '" style="background:' + r.hex + ';color:' + r.text + '">' + s.seq +
+            (s.place ? '<span class="st">' + UI.icon('star') + '</span>' : '') +
+            (s.fixed ? '<span class="lk">' + UI.icon('lock') + '</span>' : '') + '</span>' +
+            '<span style="min-width:0"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + s.client + (s.fixed ? '' : ' ' + UI.typeTag(s.type)) + '</div>' +
+            (s.place ? '<div class="place">' + UI.icon('star') + s.place + '</div>' : '') +
+            (s.group ? '<div class="grp"><span class="gh">' + s.group.length + ' visitas en esta parada · misma dirección</span>' + s.group.map(function (g) {
+              return '<span class="gi">' + UI.typeTag(g.type) + '<b>' + g.client + '</b><span class="mono">' + g.id + '</span></span>';
+            }).join('') + '</div>' : '') +
+            '<div class="subtle" style="font-size:12px">' + s.addr + '</div></span>' +
+            '<span style="text-align:right"><div class="eta">' + s.eta + '</div>' +
+            (s.fixed ? '<span class="fixtime">' + UI.icon('lock') + 'FIJA</span>' : '<div class="win">' + s.window + '</div>') + '</span></div>';
+        }).join('') +
+        '<div class="depot-row" style="border-bottom:0"><span></span><span class="rnum">' + UI.icon('flag', 'xs') + '</span><span><b>Regreso</b> · Depósito Central</span><span class="mono" style="font-weight:700;font-size:12px">' + r.end + '</span></div>';
+      return '<div class="rcard' + (r.id === selected ? ' sel' : '') + '" data-id="' + r.id + '">' +
+        '<div class="rcard-h"><span class="route-swatch" style="background:' + r.hex + '"></span>' +
+        '<div><div class="row"><span class="avatar sm">' + r.ini + '</span><div><div style="font-weight:700">' + r.driver + '</div>' +
+        '<div class="subtle" style="font-size:12px"><span class="mono">' + r.id + ' · ' + r.plate + '</span> · ' + r.vehicle + '</div></div></div>' +
+        '<div class="stats"><span><b>' + r.stops.length + '</b> visitas</span><span><b>' + r.km + '</b> km</span><span><b>' + r.dur + '</b></span><span><b>' + r.startH + '–' + r.end + '</b></span></div>' +
+        '<div class="cap"><div class="hd"><span class="meta" style="font-size:10px">Carga en ruta</span><span class="spacer"></span>' +
+        '<span class="mono">máx <b>' + ch.peak + '</b>/' + r.cap + ' kg</span></div>' + ch.svg + '</div></div>' +
+        '<button class="icon-btn" style="width:32px;height:32px">' + UI.icon('more', 'sm') + '</button></div>' +
+        '<div class="stops">' + stops + '</div></div>';
+    }).join('');
+    document.querySelectorAll('.rcard').forEach(function (c) {
+      c.addEventListener('click', function () { selected = selected === c.dataset.id ? null : c.dataset.id; cards(); drawMap(); });
+    });
+  }
+
+  // Load on board after each stop: leaves the depot with every delivery, drops at deliveries, grows at pickups
+  function loadChart(r) {
+    const vis = r.stops.filter(function (s) { return !s.fixed; });
+    let load = vis.reduce(function (n, s) { return n + (s.type === 'delivery' ? s.weight : 0); }, 0);
+    const pts = [load];
+    r.stops.forEach(function (s) {
+      if (s.fixed) { pts.push(load); return; }
+      load += s.type === 'pickup' ? s.weight : -s.weight;
+      pts.push(Math.max(0, load));
+    });
+    const peak = Math.round(Math.max.apply(null, pts));
+    const W = 360, H = 46, top = Math.max(peak * 1.3, 1);
+    const x = function (i) { return i / pts.length * W; }, y = function (v) { return H - v / top * H; };
+    let d = 'M0,' + y(pts[0]).toFixed(1);
+    pts.forEach(function (v, i) { d += ' L' + x(i).toFixed(1) + ',' + y(v).toFixed(1) + ' L' + x(i + 1).toFixed(1) + ',' + y(v).toFixed(1); });
+    const area = d + ' L' + W + ',' + H + ' L0,' + H + ' Z';
+    const cy = y(r.cap).toFixed(1), stroke = r.hex === '#C6E600' ? '#9DB800' : r.hex;
+    const ticks = r.stops.map(function (s, i) {
+      return s.fixed ? '' : '<circle cx="' + x(i + 1).toFixed(1) + '" cy="' + (H + 5) + '" r="2" fill="' + (s.type === 'pickup' ? '#596AFE' : '#fff') + '" stroke="#596AFE" stroke-width="1"/>';
+    }).join('');
+    const svg = '<svg viewBox="0 0 ' + W + ' ' + (H + 8) + '" preserveAspectRatio="none">' +
+      (r.cap <= top ? '<line x1="0" x2="' + W + '" y1="' + cy + '" y2="' + cy + '" stroke="#AE2F34" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>' : '') +
+      '<path d="' + area + '" fill="' + stroke + '" fill-opacity=".14"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" vector-effect="non-scaling-stroke"/>' + ticks + '</svg>';
+    return { svg: svg, peak: peak };
+  }
+
+  function drawMap() {
+    const m = document.getElementById('map');
+    m.querySelectorAll('svg.map-svg, .map-ctrl, .map-scale').forEach(function (n) { n.remove(); });
+    SaviaMap.render(m, { routes: S.routes, highlight: selected, typeIcons: true });
+  }
+
+  document.getElementById('legend').innerHTML = S.routes.map(function (r) {
+    return '<span><span class="sw" style="background:' + r.hex + '"></span><span class="mono">' + r.id + '</span> ' + r.driver.split(' ')[0] + '</span>';
+  }).join('');
+
+  cards();
+  drawMap();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

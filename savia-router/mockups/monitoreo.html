@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoreo · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 400px; width: 100%; height: 100%; }
+    .side { border-left: 1px solid var(--high); border-right: 0; }
+    .mrow { padding: 14px 20px; border-bottom: 1px solid var(--mid); cursor: pointer; }
+    .mrow:hover { background: #FAFAFA; }
+    .mrow.sel { background: #F4F5FF; box-shadow: inset 4px 0 0 var(--violeta); }
+    .feed { padding: 10px 20px; display: grid; grid-template-columns: 46px 1fr; gap: 10px; font-size: 13px; }
+    .feed .tm { font-family: var(--mono); font-size: 11px; color: var(--ink-3); padding-top: 2px; }
+    .vcard { position: absolute; left: 16px; bottom: 16px; width: 380px; z-index: 4; background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+    .vcard .eta { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+    .vcard .eta .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--lima); color: #000; display: grid; place-items: center; }
+    .vmetrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--mid); }
+    .vmetrics > div { padding: 10px 14px; }
+    .vmetrics > div + div { border-left: 1px solid var(--mid); }
+    .vmetrics .v { font-family: var(--mono); font-weight: 700; font-size: 15px; }
+    .topover { left: 16px; top: 16px; right: 72px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .nv { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; padding: 11px 20px; border-bottom: 1px solid var(--mid); align-items: start; font-size: 13px; }
+    .nv:hover { background: #FAFAFA; }
+    .nv .sug { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-2); margin-top: 5px; }
+    .newhead { padding: 16px 20px 12px; background: #FFF6F5; border-bottom: 1px solid #F6DCDB; }
+    .livebar { left: 16px; top: 16px; background: #000; color: #fff; border-radius: var(--r-md); padding: 0 14px; height: 38px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="monitoreo"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Jueves 26/11 · <span class="mono">12:07</span></div>
+        <h1>Monitoreo en vivo</h1>
+      </div>
+      <span class="spacer"></span>
+      <span class="select"><span class="rdot" style="background:var(--violeta)"></span>Todas las rutas<i data-icon="chevD" class="sm"></i></span>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content flush">
+      <div class="layout">
+        <div id="map" style="height:100%">
+          <div class="map-overlay topover">
+            <div class="livebar"><span class="live" style="color:var(--lima)">En vivo</span><span style="font-size:12px;color:var(--on-dark-muted)">Actualizado hace <span class="mono" style="color:#fff">30 s</span></span></div>
+            <div class="map-key">
+              <span><span class="tbadge pickup"><i data-icon="pickup"></i></span>Retiro</span>
+              <span><span class="tbadge delivery"><i data-icon="delivery"></i></span>Entrega</span>
+              <span><span class="starbadge"><i data-icon="star"></i></span>Lugar conocido</span>
+              <span><span class="lockbadge"><i data-icon="lock"></i></span>Fija</span>
+              <span style="border-left:1px solid var(--high);padding-left:14px"><span class="tbadge delivery new"><i data-icon="delivery"></i></span>Nueva sin asignar · <b class="mono" id="new-count">12</b></span>
+              <span class="toggle on" title="Mostrar visitas nuevas"></span>
+            </div>
+          </div>
+          <div class="vcard" id="vcard"></div>
+        </div>
+
+        <div class="panel side">
+          <div class="panel-head">
+            <div class="row" style="margin-bottom:10px"><span class="meta">Avance del día</span><span class="spacer"></span><span class="mono" style="font-weight:700" id="pct">60%</span></div>
+            <div class="progress split" style="height:10px" id="stack"></div>
+            <div class="row" style="gap:6px 14px;margin-top:10px;font-size:12px;flex-wrap:wrap" id="stack-legend"></div>
+          </div>
+          <div class="panel-body">
+            <div class="newhead">
+              <div class="row"><span class="tbadge delivery new" style="width:18px;height:18px"><i data-icon="plus"></i></span><b>Pedidas hoy, sin asignar</b><span class="chip failed mono" style="height:22px" id="new-chip">12</span><span class="spacer"></span><button class="btn btn-primary btn-sm"><i data-icon="zap" class="sm"></i>Insertar en rutas</button></div>
+              <div class="subtle" style="font-size:12px;margin-top:6px">Ingresaron después de la salida. Se sugiere la ruta con menor desvío.</div>
+            </div>
+            <div id="newlist"></div>
+            <button class="btn btn-text" style="padding:10px 20px;font-size:13px" id="new-more">Ver las 12</button>
+            <div class="row" style="padding:18px 20px 6px;border-top:1px solid var(--mid)"><h3 class="h-section" style="font-size:15px">Rutas en curso</h3></div>
+            <div id="mrows"></div>
+            <div class="row" style="padding:18px 20px 6px"><h3 class="h-section" style="font-size:15px">Eventos</h3><span class="spacer"></span><span class="live" style="color:var(--ink-2)">Live</span></div>
+            <div class="feed"><span class="tm">12:06</span><span><b>Martín</b> completó <span class="mono">NF-204921</span> · Café Ombú <span class="chip done" style="height:20px;font-size:11px">Entregado</span></span></div>
+            <div class="feed"><span class="tm">12:04</span><span><b>Lucía</b> salió hacia la parada <span class="mono">16</span> · ETA <span class="mono">12:19</span></span></div>
+            <div class="feed"><span class="tm">11:58</span><span><b>Diego</b> acumula <span class="mono">14 min</span> de retraso <span class="chip late" style="height:20px;font-size:11px">Riesgo de ventana</span></span></div>
+            <div class="feed"><span class="tm">11:52</span><span><b>Valentina</b> retiró <span class="mono">3</span> bultos en Ferretería El Tornillo</span></div>
+            <div class="feed"><span class="tm">11:18</span><span><b>Lucía</b> marcó fallida <span class="mono">NF-204957</span> · Destinatario ausente <span class="chip failed" style="height:20px;font-size:11px">Fallida</span></span></div>
+            <div style="height:16px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  let selected = 'R-01';
+  const totalStops = S.totals.visits, done = S.totals.done, failed = S.totals.failed;
+  const routeNow = S.routes.length;
+  const rest = totalStops - done - failed - routeNow;
+  document.getElementById('pct').textContent = Math.round((done + failed) / totalStops * 100) + '%';
+  document.getElementById('stack').innerHTML =
+    '<span style="width:' + (done / totalStops * 100) + '%;background:var(--success)"></span>' +
+    '<span style="width:' + (failed / totalStops * 100) + '%;background:var(--error)"></span>' +
+    '<span style="width:' + (routeNow / totalStops * 100) + '%;background:var(--violeta)"></span>';
+  document.getElementById('stack-legend').innerHTML =
+    '<span class="row" style="gap:6px"><span class="rdot" style="background:var(--success)"></span>Completadas <b class="mono">' + done + '</b></span>' +
+    '<span class="row" style="gap:6px"><span class="rdot" style="background:var(--error)"></span>Fallidas <b class="mono">' + failed + '</b></span>' +
+    '<span class="row" style="gap:6px"><span class="rdot" style="background:var(--violeta)"></span>En camino <b class="mono">' + routeNow + '</b></span>' +
+    '<span class="row" style="gap:6px"><span class="rdot" style="background:var(--highest)"></span>Pendientes <b class="mono">' + rest + '</b></span>';
+
+  function rows() {
+    document.getElementById('mrows').innerHTML = S.routes.map(function (r) {
+      const p = Math.round(r.done / r.stops.length * 100);
+      const st = r.status === 'late' ? '<span class="chip late"><span class="d"></span>+' + r.delay + ' min</span>' : '<span class="chip done"><span class="d"></span>A tiempo</span>';
+      const next = r.stops[r.done];
+      return '<div class="mrow' + (r.id === selected ? ' sel' : '') + '" data-id="' + r.id + '">' +
+        '<div class="row"><span class="rdot" style="background:' + r.hex + ';width:12px;height:12px"></span><b>' + r.driver + '</b><span class="mono subtle" style="font-size:11px">' + r.plate + '</span><span class="spacer"></span>' + st + '</div>' +
+        '<div class="row" style="margin-top:10px"><span class="progress thin" style="flex:1"><span style="width:' + p + '%;background:' + r.hex + '"></span></span><span class="mono" style="font-size:12px;font-weight:700">' + r.done + '/' + r.stops.length + '</span></div>' +
+        '<div class="row subtle" style="margin-top:8px;font-size:12px">' + UI.icon('navigation', 'xs') + '<span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Próxima: ' + next.client + ' · ' + next.addr + '</span><span class="mono" style="color:#000;font-weight:700">' + next.eta + '</span></div></div>';
+    }).join('');
+    document.querySelectorAll('.mrow').forEach(function (n) {
+      n.addEventListener('click', function () { selected = selected === n.dataset.id ? null : n.dataset.id; rows(); draw(); });
+    });
+  }
+
+  function vcard() {
+    const el = document.getElementById('vcard');
+    const r = S.routes.find(function (x) { return x.id === selected; });
+    if (!r) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    const next = r.stops[r.done];
+    el.innerHTML =
+      '<div class="row" style="padding:16px 18px 12px"><span class="avatar lg" style="background:' + r.hex + ';color:' + r.text + '">' + r.ini + '</span>' +
+      '<div style="flex:1"><div style="font-weight:700;font-size:16px">' + r.driver + '</div><div class="subtle" style="font-size:12px"><span class="mono">' + r.id + ' · ' + r.plate + '</span> · ' + r.vehicle + '</div></div>' +
+      '<button class="icon-btn" style="background:var(--gris)">' + UI.icon('message', 'sm') + '</button></div>' +
+      '<div class="highlight eta" style="border-radius:0"><span class="ico">' + UI.icon('clock', 'lg') + '</span><div style="flex:1;min-width:0"><div class="meta">Próxima parada · ' + next.seq + ' de ' + r.stops.length + '</div>' +
+      '<div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + next.client + '</div></div>' +
+      '<div style="text-align:right"><div class="meta">ETA</div><div class="mono accent" style="font-size:24px;font-weight:700;line-height:1">' + next.eta + '</div></div></div>' +
+      '<div class="vmetrics"><div><div class="meta" style="font-size:10px">Velocidad</div><div class="v">34 <span class="subtle" style="font-size:11px">km/h</span></div></div>' +
+      '<div><div class="meta" style="font-size:10px">Recorrido</div><div class="v">' + Math.round(r.km * r.done / r.stops.length * 10) / 10 + ' <span class="subtle" style="font-size:11px">/ ' + r.km + ' km</span></div></div>' +
+      '<div><div class="meta" style="font-size:10px">Batería app</div><div class="v">' + (r.id === 'R-05' ? '14' : '78') + '<span class="subtle" style="font-size:11px">%</span></div></div></div>';
+  }
+
+  function draw() {
+    const m = document.getElementById('map');
+    m.querySelectorAll('svg.map-svg, .map-ctrl, .map-scale').forEach(function (n) { n.remove(); });
+    SaviaMap.render(m, { routes: S.routes, progress: true, highlight: selected, typeIcons: true, unassigned: S.newToday });
+    vcard();
+  }
+  // New visits requested today: suggest the route whose pending stops are closest
+  const N = S.newToday;
+  document.getElementById('new-count').textContent = N.length;
+  document.getElementById('new-chip').textContent = N.length;
+  document.getElementById('new-more').textContent = 'Ver las ' + N.length;
+  document.getElementById('newlist').innerHTML = N.slice(0, 5).map(function (v) {
+    let best = null, bd = Infinity;
+    S.routes.forEach(function (r) {
+      r.stops.slice(r.done).forEach(function (s) { const d = Math.hypot(s.x - v.x, s.y - v.y); if (d < bd) { bd = d; best = r; } });
+    });
+    const extra = Math.max(3, Math.round(bd / 34 * 3.2 + 4));
+    return '<div class="nv"><span class="tbadge ' + v.type + '" style="margin-top:1px">' + UI.icon(v.type) + '</span>' +
+      '<div style="min-width:0"><div><b>' + v.client + '</b>' + (v.priority ? ' <span class="chip failed" style="height:18px;font-size:10px;padding:0 7px">Prioritaria</span>' : '') + '</div>' +
+      '<div class="subtle" style="font-size:12px">' + v.addr + ' · ventana <span class="mono">' + v.window + '</span></div>' +
+      '<div class="sug"><span class="rdot" style="background:' + best.hex + '"></span>Sugerida <b class="mono">' + best.id + '</b> ' + best.driver.split(' ')[0] + ' · <span class="mono">+' + extra + ' min</span></div></div>' +
+      '<span style="text-align:right"><div class="mono subtle" style="font-size:11px">pedida</div><div class="mono" style="font-weight:700;font-size:12px">' + v.requested + '</div></span></div>';
+  }).join('');
+
+  rows();
+  draw();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

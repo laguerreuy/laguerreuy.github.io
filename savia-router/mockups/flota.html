@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flota · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .kpis { grid-template-columns: repeat(2, minmax(0, 340px)); margin-bottom: 20px; }
+    .pane { display: none; }
+    .pane.on { display: block; }
+    .docs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 12px; }
+    .docs span { display: flex; justify-content: space-between; gap: 6px; }
+    .docs .k { color: var(--ink-3); }
+    .docs .warn { color: #B25A00; font-weight: 700; }
+    .savia-card { border: 2px dashed var(--highest); box-shadow: none; background: transparent; }
+    .savia-card .sv { width: 44px; height: 44px; border-radius: 12px; background: var(--lima); display: grid; place-items: center; }
+    .savia-card .sv svg { width: 20px; height: 22px; fill: #000; }
+    .depot { display: grid; grid-template-columns: 1fr 420px; overflow: hidden; }
+    .depot .dmap { min-height: 420px; }
+    .depot .kv { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--mid); font-size: 13px; }
+    .depot .kv > .ic { color: var(--ink-3); }
+    .depot .kv .l { font-size: 11px; color: var(--ink-3); }
+    .docks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .dock { border-radius: 10px; padding: 8px; text-align: center; font-size: 11px; background: var(--gris); }
+    .dock b { display: block; font-family: var(--mono); font-size: 14px; }
+    .dock.busy { background: #000; color: #fff; }
+    .dock.busy b { color: var(--lima); }
+    .vgrid { grid-template-columns: repeat(3, 1fr); }
+    .vc { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .plate { display: inline-flex; align-items: center; border: 2px solid #000; border-radius: 8px; overflow: hidden; font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: .06em; }
+    .plate .uy { background: var(--violeta); color: #fff; font-size: 9px; padding: 0 5px; align-self: stretch; display: grid; place-items: center; letter-spacing: .1em; }
+    .plate .n { padding: 2px 10px; }
+    .specs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--gris); border-radius: var(--r-md); }
+    .specs > div { padding: 10px 12px; }
+    .specs > div + div { border-left: 1px solid var(--high); }
+    .specs .v { font-family: var(--mono); font-weight: 700; }
+    .stars { color: var(--warning); display: inline-flex; }
+    .stars svg { fill: currentColor; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="flota"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Recursos</div>
+        <h1>Flota</h1>
+      </div>
+      <span class="spacer"></span>
+      <div class="pill-tabs" id="ftabs"><button class="on" data-p="veh">Vehículos <span class="n">6</span></button><button data-p="drv">Conductores <span class="n">7</span></button><button data-p="dep">Depósitos <span class="n">1</span></button></div>
+      <button class="btn btn-dark" id="add"><i data-icon="plus" class="sm"></i><span>Agregar vehículo</span></button>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content">
+      <div class="grid kpis">
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:#000;color:var(--lima)"><i data-icon="truck"></i></span><div><div class="v">5<small style="font-size:14px;color:var(--ink-3)">/6</small></div><div class="l">Vehículos en ruta</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--lima);color:#000"><i data-icon="zap"></i></span><div><div class="v">12</div><div class="l">Envíos desbordados a Savia · 7 d</div></div></div>
+      </div>
+
+      <div class="pane on" data-pane="veh"><div class="grid vgrid" id="vehicles"></div></div>
+
+      <div class="pane" data-pane="drv">
+        <div class="card" style="overflow:hidden">
+          <div class="card-head" style="padding-bottom:14px"><h3>Conductores</h3><span class="chip outline mono">7</span><span class="spacer"></span><button class="btn btn-ghost btn-sm"><i data-icon="send" class="sm"></i>Invitar a la app</button></div>
+          <table class="table">
+            <thead><tr><th>Conductor</th><th>App</th><th>Vehículo hoy</th><th>Ruta</th><th>Libreta</th><th>Visitas (30 días)</th><th>Éxito</th><th>Calificación</th><th></th></tr></thead>
+            <tbody id="drivers"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="dep">
+        <div class="card depot">
+          <div class="dmap" id="dmap"></div>
+          <div class="card-pad">
+            <div class="row"><span class="kpi-icon" style="width:44px;height:44px;border-radius:12px;background:#000;color:var(--lima)"><i data-icon="warehouse"></i></span>
+              <div style="flex:1"><div style="font-weight:700;font-size:17px">Depósito Central</div><div class="subtle" style="font-size:12px">Inicio y fin de todas las rutas</div></div><span class="chip done"><span class="d"></span>Operativo</span></div>
+            <div style="margin-top:10px">
+              <div class="kv"><i data-icon="pin" class="sm"></i><div><div class="l">Dirección</div><b>8 de Octubre 3150</b> · La Blanqueada, Montevideo</div></div>
+              <div class="kv"><i data-icon="clock" class="sm"></i><div><div class="l">Horario de carga</div><span class="mono">06:30–09:30</span> · regreso hasta <span class="mono">19:00</span></div></div>
+              <div class="kv"><i data-icon="truck" class="sm"></i><div><div class="l">Vehículos asignados</div>6 · <span class="mono">4.950 kg</span> de capacidad total</div></div>
+              <div class="kv"><i data-icon="user" class="sm"></i><div><div class="l">Responsable</div>Carla Ruiz · <span class="mono">+598 99 412 880</span></div></div>
+              <div class="kv" style="border-bottom:0"><i data-icon="layers" class="sm"></i><div style="min-width:0"><div class="l">Muelles de carga · ahora</div>
+                <div class="docks"><div class="dock busy"><b>M1</b>R-03</div><div class="dock"><b>M2</b>Libre</div><div class="dock busy"><b>M3</b>R-05</div><div class="dock"><b>M4</b>Libre</div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  const vehicles = S.routes.map(function (r) {
+    return { plate: r.plate, model: r.vehicle, cap: r.cap, vol: r.cap > 1000 ? 9.5 : 3.2, driver: r.driver, ini: r.ini, route: r, util: Math.round(r.load / r.cap * 100), status: 'route' };
+  });
+  vehicles.push({ plate: 'SBQ 2087', model: 'Renault Master', cap: 900, vol: 8.0, status: 'shop' });
+  const extraV = [['48.210', '12/01', '03/2027', 7.4], ['91.776', '04/12', '01/2027', 6.9], ['132.400', '29/11', '06/2027', 10.8], ['67.035', '15/02', '12/12', 7.1], ['55.902', '20/01', '08/2027', 7.4], ['118.650', '—', '02/2027', 11.2]];
+  vehicles.forEach(function (v, i) { const e = extraV[i]; v.odo = e[0]; v.svc = e[1]; v.ins = e[2]; v.fuel = e[3]; v.svcWarn = e[1] === '29/11'; v.insWarn = e[2] === '12/12'; });
+
+  document.getElementById('vehicles').innerHTML = vehicles.map(function (v) {
+    const p = v.plate.split(' ');
+    const st = v.status === 'route' ? '<span class="chip route"><span class="d"></span>En ruta</span>' : '<span class="chip pending"><span class="d"></span>No disponible</span>';
+    return '<div class="card vc">' +
+      '<div class="row"><span class="kpi-icon" style="width:44px;height:44px;border-radius:12px;background:' + (v.route ? '#000' : 'var(--high)') + ';color:' + (v.route ? 'var(--lima)' : 'var(--ink-2)') + '">' + UI.icon('truck') + '</span>' +
+      '<div style="flex:1"><span class="plate"><span class="uy">UY</span><span class="n">' + p[0] + ' ' + p[1] + '</span></span><div class="subtle" style="font-size:12px;margin-top:4px">' + v.model + '</div></div>' + st + '</div>' +
+      '<div class="specs"><div><div class="meta" style="font-size:10px">Capacidad</div><div class="v">' + v.cap + ' <span class="subtle" style="font-size:11px;font-weight:400">kg</span></div></div>' +
+      '<div><div class="meta" style="font-size:10px">Volumen</div><div class="v">' + v.vol.toFixed(1) + ' <span class="subtle" style="font-size:11px;font-weight:400">m³</span></div></div>' +
+      '<div><div class="meta" style="font-size:10px">Turno</div><div class="v" style="font-size:13px">08–17</div></div></div>' +
+      '<div class="docs"><span><span class="k">Odómetro</span><b class="mono">' + v.odo + ' km</b></span><span><span class="k">Service</span><b class="mono' + (v.svcWarn ? ' warn' : '') + '">' + v.svc + '</b></span>' +
+      '<span><span class="k">Seguro</span><b class="mono' + (v.insWarn ? ' warn' : '') + '">' + v.ins + '</b></span><span><span class="k">Consumo</span><b class="mono">' + v.fuel + ' L/100</b></span></div>' +
+      (v.route
+        ? '<div><div class="row" style="font-size:12px;margin-bottom:6px"><span class="meta" style="font-size:10px">Carga de hoy</span><span class="spacer"></span><span class="mono"><b>' + v.util + '%</b></span></div><div class="progress thin"><span style="width:' + v.util + '%;background:' + (v.util > 85 ? 'var(--warning)' : 'var(--violeta)') + '"></span></div></div>' +
+          '<div class="row" style="border-top:1px solid var(--mid);padding-top:14px"><span class="avatar sm">' + v.ini + '</span><span style="flex:1;font-weight:500">' + v.driver + '</span><span class="rdot" style="background:' + v.route.hex + '"></span><span class="mono subtle" style="font-size:12px">' + v.route.id + '</span></div>'
+        : '<div class="row" style="border-top:1px solid var(--mid);padding-top:14px"><span class="subtle" style="flex:1">Sin conductor asignado</span><button class="btn btn-ghost btn-sm">Asignar</button></div>') +
+      '</div>';
+  }).join('') +
+    '<div class="card vc savia-card"><div class="row"><span class="sv">' + UI.MARK + '</span><div style="flex:1"><div style="font-weight:700">Flota Savia</div><div class="subtle" style="font-size:12px">Capacidad bajo demanda</div></div><span class="chip lime">Conectada</span></div>' +
+    '<div style="font-size:13px;color:var(--ink-2)">Los envíos que tu flota no puede cubrir se delegan a Savia desde Planificar o desde Visitas fallidas.</div>' +
+    '<div class="specs"><div><div class="meta" style="font-size:10px">Hoy</div><div class="v">6</div></div><div><div class="meta" style="font-size:10px">En curso</div><div class="v">5</div></div><div><div class="meta" style="font-size:10px">7 días</div><div class="v">12</div></div></div>' +
+    '<a class="btn btn-ghost btn-sm" href="desborde.html" style="margin-top:auto">' + UI.icon('handoff', 'sm') + 'Ver envíos desbordados</a></div>';
+
+  const extra = [{ driver: 'Joaquín Ríos', ini: 'JR' }, { driver: 'Florencia Vidal', ini: 'FV' }];
+  const rows = S.routes.map(function (r, i) {
+    return { name: r.driver, ini: r.ini, app: i === 4 ? 'low' : 'on', plate: r.plate, route: r, visits: 380 + i * 47 % 120, ok: [98.2, 97.5, 95.1, 99.0, 96.4][i], rate: [4.9, 4.8, 4.5, 4.9, 4.7][i] };
+  }).concat(extra.map(function (e, i) { return { name: e.driver, ini: e.ini, app: 'off', plate: '—', route: null, visits: [212, 96][i], ok: [97.8, 94.0][i], rate: [4.8, 4.4][i] }; }));
+
+  const lics = ['Cat. B · 08/2028', 'Cat. B · 03/2027', 'Cat. C · 14/12/2026', 'Cat. B · 11/2029', 'Cat. B · 05/2027', 'Cat. B · 01/2028', 'Cat. C · 09/2027'];
+  rows.forEach(function (d, i) { d.lic = lics[i]; });
+  document.getElementById('drivers').innerHTML = rows.map(function (d) {
+    const app = d.app === 'on' ? '<span class="chip done"><span class="d"></span>Conectado</span>'
+      : d.app === 'low' ? '<span class="chip late">' + UI.icon('battery', 'xs') + 'Batería 14%</span>'
+      : '<span class="chip pending"><span class="d"></span>Libre hoy</span>';
+    return '<tr><td><span class="row"><span class="avatar sm">' + d.ini + '</span><span><div class="strong">' + d.name + '</div><div class="sub mono">+598 9' + (d.ini.charCodeAt(0) % 9) + ' ' + (300 + d.visits) + ' ' + (100 + d.visits * 3 % 900) + '</div></span></span></td>' +
+      '<td>' + app + '</td><td class="mono">' + d.plate + '</td>' +
+      '<td>' + (d.route ? '<span class="row" style="gap:6px"><span class="rdot" style="background:' + d.route.hex + '"></span><span class="mono">' + d.route.id + '</span><span class="subtle" style="font-size:12px">' + d.route.done + '/' + d.route.stops.length + '</span></span>' : '<span class="subtle">—</span>') + '</td>' +
+      '<td class="mono" style="font-size:12px">' + d.lic + '</td>' +
+      '<td class="mono">' + d.visits + '</td>' +
+      '<td><span class="row" style="gap:8px"><span class="progress thin" style="width:70px"><span style="width:' + d.ok + '%;background:var(--success)"></span></span><span class="mono" style="font-size:12px">' + d.ok.toFixed(1) + '%</span></span></td>' +
+      '<td><span class="row" style="gap:6px"><span class="stars">' + UI.icon('star', 'xs') + '</span><span class="mono" style="font-weight:700">' + d.rate.toFixed(1) + '</span></span></td>' +
+      '<td><button class="icon-btn" style="width:32px;height:32px">' + UI.icon('more', 'sm') + '</button></td></tr>';
+  }).join('');
+
+  const ADD = { veh: 'Agregar vehículo', drv: 'Agregar conductor', dep: 'Agregar depósito' };
+  let mapped = false;
+  document.querySelectorAll('#ftabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#ftabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === b.dataset.p); });
+      document.querySelector('#add span').textContent = ADD[b.dataset.p];
+      if (b.dataset.p === 'dep' && !mapped) {
+        mapped = true;
+        SaviaMap.render(document.getElementById('dmap'), { controls: false, view: [172, 202, 560, 300], fit: 'slice' });
+      }
+    });
+  });
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

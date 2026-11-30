@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de visita · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .detail { grid-template-columns: 1.25fr 1fr; align-items: start; max-width: 1320px; }
+    .od { display: grid; grid-template-columns: 28px 1fr; gap: 6px 14px; margin-top: 22px; }
+    .od .line { width: 2px; height: 26px; margin: 2px auto; background-image: linear-gradient(var(--outline) 50%, transparent 50%); background-size: 2px 6px; }
+    .od .val { font-size: 16px; font-weight: 500; }
+    .od .ring { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--outline); display: grid; place-items: center; }
+    .od .ring::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2); }
+    .eta { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+    .eta .ec { padding: 20px 24px; }
+    .eta .ec + .ec { border-left: 1px solid #2A2A2A; }
+    .eta .ec .row { gap: 8px; white-space: nowrap; }
+    .eta .big { font-size: 30px; font-weight: 700; line-height: 1.15; margin: 6px 0 8px; }
+    .eta .tbadge.delivery { background: #000; }
+    .legs { display: grid; grid-template-columns: 30px 1fr; gap: 0 14px; margin-top: 20px; }
+    .legs .tbadge { width: 30px; height: 30px; }
+    .legs .tbadge .ic { width: 16px; height: 16px; }
+    .legs .vline { width: 2px; margin: 4px auto; background-image: linear-gradient(var(--outline) 50%, transparent 50%); background-size: 2px 6px; }
+    .legs .val { font-size: 15px; font-weight: 500; }
+    .lst { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+    .lst span { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 7px; font-size: 12px; background: var(--gris); color: var(--ink-2); }
+    .lst span .ic { width: 12px; height: 12px; }
+    .lst span.ok { background: var(--success-c); color: var(--success); }
+    .lst span.run { background: var(--violeta-c); color: var(--violeta-d); }
+    .lst span.wait { background: #fff; box-shadow: inset 0 0 0 1px var(--high); }
+    .depnote { display: flex; gap: 8px; align-items: center; margin-top: 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--warning-c); color: #8A4A00; font-size: 12px; }
+    .wa { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .wa .icon-btn { background: #E6F6EA; color: #1E8E3E; }
+    .wa small { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--success); }
+    .wa small.no { color: var(--error); }
+    .kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .kv > div { padding: 14px 20px; }
+    .kv > div + div { border-left: 1px solid var(--mid); }
+    .kv .v { font-family: var(--mono); font-weight: 700; font-size: 18px; margin-top: 4px; }
+    .log { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--mid); align-items: center; }
+    .log .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--gris); color: var(--ink-2); }
+    .req { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1.5px dashed var(--highest); }
+    .req + .req { margin-top: 8px; }
+    .req .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--gris); color: var(--ink-2); }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="visitas"></aside>
+  <main class="main">
+    <header class="topbar">
+      <a class="icon-btn" href="visitas.html" style="background:var(--gris)"><i data-icon="chevL"></i></a>
+      <div>
+        <div class="crumbs"><a href="visitas.html">Visitas</a> / <span class="mono" id="crumb-id">NF-204931</span></div>
+        <h1 id="title">Café Ombú</h1>
+      </div>
+      <span id="status-chip"></span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost"><i data-icon="link" class="sm"></i>Copiar link de seguimiento</button>
+      <button class="btn btn-ghost"><i data-icon="calendar" class="sm"></i>Reprogramar</button>
+      <button class="btn btn-ghost"><i data-icon="edit" class="sm"></i>Editar</button>
+      <button class="icon-btn"><i data-icon="more"></i></button>
+    </header>
+
+    <section class="content">
+      <div class="grid detail">
+        <!-- Left -->
+        <div class="grid">
+          <div class="card card-pad" style="padding:24px">
+            <div class="row"><span class="meta">Tracking</span><span class="spacer"></span><span id="type-tag"></span></div>
+            <div class="mono" style="font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:6px" id="big-id">NF-204931</div>
+            <div class="legs">
+              <span class="tbadge pickup"><i data-icon="pickup"></i></span>
+              <div><div class="meta">Retiro · <span id="p-client">Tienda Mburu</span></div><div class="val" id="origin">Montevideo</div>
+                <div class="lst" id="leg-p"></div></div>
+              <span class="vline"></span><span style="height:14px"></span>
+              <span class="tbadge delivery"><i data-icon="delivery"></i></span>
+              <div><div class="meta">Entrega · <span id="d-client">Café Ombú</span></div><div class="val" id="dest">Montevideo</div>
+                <div class="lst" id="leg-d"></div></div>
+            </div>
+            <div class="depnote"><i data-icon="alert" class="sm"></i><span>Si el retiro falla, la entrega se cancela automáticamente.</span></div>
+          </div>
+
+          <div class="highlight eta">
+            <div class="ec">
+              <div class="row"><span class="tbadge pickup"><i data-icon="pickup"></i></span><span class="meta" style="letter-spacing:.14em">Retiro · llegada</span></div>
+              <div class="mono big" style="color:#fff">Hecho <span id="p-eta">09:12</span></div>
+              <div class="row" style="font-size:12px"><span class="meta">Ventana</span><span class="mono" style="font-weight:700" id="p-window">08:00–11:00</span>
+                <span class="chip done" style="background:#132A14;color:#8BE08F"><span class="d"></span>Dentro de ventana</span></div>
+            </div>
+            <div class="ec">
+              <div class="row"><span class="tbadge delivery"><i data-icon="delivery"></i></span><span class="meta" style="letter-spacing:.14em">Entrega · ETA</span></div>
+              <div class="mono accent big">Hoy <span id="eta">10:32</span></div>
+              <div class="row" style="font-size:12px"><span class="meta">Ventana</span><span class="mono" style="font-weight:700" id="window">09:00–13:00</span>
+                <span class="chip done" style="background:#132A14;color:#8BE08F"><span class="d"></span>Dentro de ventana</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="h-section" style="margin:6px 0 12px">Estado de la visita</h3>
+            <div class="card card-pad" style="padding:24px">
+              <div class="tl" id="tl"></div>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden">
+            <div class="card-head" style="padding-bottom:14px"><h3>Paquete</h3><span class="spacer"></span><span class="chip outline">Caja mediana</span></div>
+            <div class="kv" style="border-top:1px solid var(--mid)">
+              <div><div class="meta">Bultos</div><div class="v" id="pieces">1</div></div>
+              <div><div class="meta">Peso</div><div class="v"><span id="weight">3.2</span> <span class="subtle" style="font-size:12px">kg</span></div></div>
+              <div><div class="meta">Medidas</div><div class="v">40×30×25 <span class="subtle" style="font-size:12px">cm</span></div></div>
+              <div><div class="meta">Cobro</div><div class="v">UYU 250</div></div>
+            </div>
+            <div style="padding:14px 20px;border-top:1px solid var(--mid);font-size:13px" class="muted">
+              <span class="meta" style="margin-right:8px">Nota</span>Tocar timbre 2B. Si no hay nadie, dejar en portería con firma del portero.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="grid">
+          <div class="card" style="overflow:hidden">
+            <div id="map" style="height:300px"></div>
+            <div class="row" style="padding:16px 20px">
+              <span class="avatar" id="drv-av" style="background:var(--violeta);color:#fff">MP</span>
+              <div style="flex:1"><div style="font-weight:700" id="drv">Martín Pereira</div><div class="subtle" style="font-size:12px" id="drv-sub"></div></div>
+              <button class="btn btn-ghost btn-sm"><i data-icon="x" class="sm"></i>Quitar del recorrido</button>
+            </div>
+            <div class="row" style="padding:0 20px 16px;gap:10px">
+              <div class="progress thin" style="flex:1"><span id="seq-bar" style="width:60%;background:var(--violeta)"></span></div>
+              <span class="mono" style="font-size:12px;font-weight:700" id="seq">Parada 12 de 18</span>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="row"><h3 class="h-section" style="font-size:16px">Destinatario</h3></div>
+            <div class="row" style="margin-top:14px">
+              <span class="avatar" id="ct-av">AS</span>
+              <div style="flex:1"><div style="font-weight:700" id="ct">Ana Suárez</div><div class="mono subtle" style="font-size:12px">+598 99 412 087</div></div>
+              <div class="wa"><button class="icon-btn" title="WhatsApp"><i data-icon="message" class="sm"></i></button><small>Reconfirmó</small></div>
+            </div>
+            <div class="divider" style="margin:16px 0"></div>
+            <div class="row" style="font-size:13px"><span class="muted" style="flex:1">WhatsApp · se le pide reconfirmar o cancelar</span><span class="chip outline">Enviado <span class="mono">08:02</span></span></div>
+            <div class="row" style="font-size:13px;margin-top:8px"><span class="muted" style="flex:1">Respuesta del destinatario</span><span class="chip done"><span class="d"></span>Reconfirmó · <span class="mono">08:15</span></span></div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="row"><h3 class="h-section" style="font-size:16px">Prueba de entrega</h3><span class="spacer"></span><span class="chip pending">Pendiente</span></div>
+            <div class="subtle" style="font-size:13px;margin:4px 0 14px">El conductor completa esto en la app al entregar.</div>
+            <div class="req"><span class="ico"><i data-icon="camera" class="sm"></i></span><div style="flex:1"><b>Foto del paquete entregado</b><div class="subtle" style="font-size:12px">Obligatoria</div></div><span class="check"></span></div>
+            <div class="req"><span class="ico"><i data-icon="pen" class="sm"></i></span><div style="flex:1"><b>Firma del receptor</b><div class="subtle" style="font-size:12px">Obligatoria</div></div><span class="check"></span></div>
+            <div class="req"><span class="ico"><i data-icon="user" class="sm"></i></span><div style="flex:1"><b>Nombre y documento</b><div class="subtle" style="font-size:12px">Opcional</div></div><span class="check"></span></div>
+            <div class="req"><span class="ico"><i data-icon="key" class="sm"></i></span><div style="flex:1"><b>Palabra clave</b><div class="subtle" style="font-size:12px">Opcional · el destinatario la recibe por WhatsApp y se la dice al conductor</div></div><span class="check"></span></div>
+          </div>
+
+          <div class="card" style="overflow:hidden">
+            <div class="card-head" style="padding-bottom:14px"><h3>Actualizaciones</h3></div>
+            <div class="log"><span class="ico"><i data-icon="navigation" class="sm"></i></span><span>Conductor en camino · <span class="mono">2,1 km</span></span><span class="mono subtle" style="font-size:12px" id="log1">10:14</span></div>
+            <div class="log"><span class="ico"><i data-icon="truck" class="sm"></i></span><span>Vehículo asignado: <span class="mono" id="log-plate">SBT 4021</span></span><span class="mono subtle" style="font-size:12px">07:48</span></div>
+            <div class="log"><span class="ico"><i data-icon="zap" class="sm"></i></span><span>Incluida en planificación <span class="mono">#PL-1126-A</span></span><span class="mono subtle" style="font-size:12px">07:31</span></div>
+            <div class="log"><span class="ico"><i data-icon="box" class="sm"></i></span><span>Ingresó al depósito · estante <span class="mono">B-14</span></span><span class="mono subtle" style="font-size:12px">25/11 17:20</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  const r = S.routes[0];
+  const s = r.stops[r.done];
+  const ini = function (n) { return n.split(' ').map(function (p) { return p[0]; }).join(''); };
+  document.title = s.id + ' · Savia Router';
+  document.getElementById('crumb-id').textContent = s.id;
+  document.getElementById('big-id').textContent = s.id;
+  document.getElementById('title').textContent = s.client;
+  document.getElementById('status-chip').innerHTML = UI.statusChip('route');
+  // The visit has a pickup (done earlier today by another route) and a delivery (this route, in progress)
+  const pr = S.routes[3];
+  const ps = pr.stops.find(function (x) { return x.status === 'done' && !x.fixed; });
+  document.getElementById('type-tag').innerHTML = UI.typeTag('pickup') + ' ' + UI.typeTag('delivery');
+  document.getElementById('origin').textContent = ps.addr + ', Montevideo';
+  document.getElementById('p-client').textContent = ps.client;
+  document.getElementById('dest').textContent = s.addr + ', Montevideo';
+  document.getElementById('d-client').textContent = s.client;
+  document.getElementById('p-eta').textContent = ps.eta;
+  document.getElementById('p-window').textContent = ps.window;
+  const ok = UI.icon('check', 'xs');
+  document.getElementById('leg-p').innerHTML =
+    '<span class="ok">' + ok + 'Asignada a <b>' + pr.id + '</b> · ' + pr.driver.split(' ')[0] + ' · parada ' + ps.seq + '</span>' +
+    '<span class="ok">' + ok + 'Recorrido en marcha</span>' +
+    '<span class="ok">' + ok + 'Hecha <span class="mono">' + ps.eta + '</span> · Retirado</span>';
+  document.getElementById('leg-d').innerHTML =
+    '<span class="ok">' + ok + 'Asignada a <b>' + r.id + '</b> · ' + r.driver.split(' ')[0] + ' · parada ' + s.seq + '</span>' +
+    '<span class="run">' + UI.icon('truck', 'xs') + 'Recorrido en marcha</span>' +
+    '<span class="wait">' + UI.icon('clock', 'xs') + 'Sin hacer · en camino</span>';
+  document.getElementById('eta').textContent = '11:32';
+  document.getElementById('window').textContent = s.window;
+  document.getElementById('pieces').textContent = s.pieces;
+  document.getElementById('weight').textContent = s.weight.toFixed(1);
+  document.getElementById('drv').textContent = r.driver;
+  document.getElementById('drv-av').textContent = r.ini;
+  document.getElementById('drv-sub').innerHTML = '<span class="mono">' + r.id + ' · ' + r.plate + '</span> · ' + r.vehicle;
+  document.getElementById('seq').textContent = 'Parada ' + s.seq + ' de ' + r.stops.length;
+  document.getElementById('seq-bar').style.width = (s.seq / r.stops.length * 100) + '%';
+  document.getElementById('ct').textContent = s.contact;
+  document.getElementById('ct-av').textContent = ini(s.contact);
+  document.getElementById('log-plate').textContent = r.plate;
+
+  // Timeline mirrors shipment status codes 11 → 40 used in the SimpliRoute integration
+  const steps = [['done', 'Retiro programado · ' + pr.id, '26/11 · 07:31'], ['done', 'Retirado', '26/11 · ' + ps.eta], ['done', 'Entrega programada · ' + r.id, '26/11 · 07:31'],
+    ['on', 'En camino a entregar', 'En proceso actual'], ['todo', 'Entregado']];
+  const icons = { done: 'check', on: 'truck', todo: '' };
+  document.getElementById('tl').innerHTML = steps.map(function (st) {
+    return '<div class="tl-item ' + st[0] + '"><span class="tl-dot">' + (icons[st[0]] ? UI.icon(icons[st[0]], 'sm') : '') + '</span>' +
+      '<div><div class="tl-t">' + st[1] + '</div>' + (st[2] ? '<div class="tl-s">' + st[2] + '</div>' : '') + '</div></div>';
+  }).join('');
+
+  const pad = 120;
+  SaviaMap.render(document.getElementById('map'), {
+    routes: [r], progress: true, focusStop: s, controls: false, labels: true, fit: 'slice',
+    view: [s.x - pad * 1.6, s.y - pad, pad * 3.2, pad * 2],
+  });
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extravíos · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <style>
+    .kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
+    .table td.id { font-family: var(--mono); font-weight: 700; color: var(--violeta); white-space: nowrap; }
+    .table tbody tr { cursor: pointer; }
+    .scan { display: flex; gap: 10px; align-items: center; min-width: 190px; }
+    .scan .si { width: 28px; height: 28px; border-radius: 8px; background: var(--gris); display: grid; place-items: center; color: var(--ink-2); flex: none; }
+    .scan .si .ic { width: 15px; height: 15px; }
+    .days { font-family: var(--mono); font-weight: 700; }
+    .days.hot { color: var(--error); }
+    .chip.claim { background: var(--error-c); color: var(--error); }
+    .chip.search { background: var(--warning-c); color: #B25A00; }
+    .chip.found { background: var(--success-c); color: var(--success); }
+    .chip.compensated { background: var(--low); color: var(--ink-2); }
+    .side { position: sticky; top: 0; }
+    .side .hd { padding: 18px 20px; border-bottom: 1px solid var(--mid); }
+    .side .bd { padding: 16px 20px; }
+    .lastscan { background: #000; color: #fff; border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+    .lastscan .si { width: 38px; height: 38px; border-radius: 10px; background: #1E1E1E; color: var(--lima); display: grid; place-items: center; flex: none; }
+    .tl-item { padding-bottom: 12px; grid-template-columns: 28px 1fr; gap: 12px; }
+    .tl-item::before { left: 13px; top: 30px; }
+    .tl-dot { width: 28px; height: 28px; }
+    .tl-dot .ic { width: 14px; height: 14px; }
+    .tl-t { font-size: 13px; padding-top: 3px; }
+    .tl-item.todo .tl-dot { color: var(--outline); }
+    .steps .st { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--mid); }
+    .steps .st:last-child { border-bottom: 0; }
+    .steps .st.done span:not(.check) { color: var(--ink-3); text-decoration: line-through; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="extravios"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Operación</div>
+        <h1>Extravíos</h1>
+      </div>
+      <span class="spacer"></span>
+      <div class="pill-tabs" id="ftabs"></div>
+      <button class="btn btn-dark"><i data-icon="plus" class="sm"></i>Reportar extravío</button>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content">
+      <div class="grid kpis">
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--warning-c);color:#B25A00"><i data-icon="lost"></i></span><div><div class="v" id="k-open">5</div><div class="l">Extravíos abiertos</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--error-c);color:var(--error)"><i data-icon="dollar"></i></span><div><div class="v" id="k-val">$ 0</div><div class="l">Valor declarado en riesgo</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--gris);color:var(--ink-2)"><i data-icon="clock"></i></span><div><div class="v">3,4<small style="font-size:14px"> días</small></div><div class="l">Tiempo medio de resolución</div></div></div>
+        <div class="card kpi-sm"><span class="kpi-icon" style="background:var(--success-c);color:var(--success)"><i data-icon="check"></i></span><div><div class="v">0,08<small style="font-size:14px">%</small></div><div class="l">Bultos extraviados · 30 días</div></div></div>
+      </div>
+
+      <div class="wrap">
+        <div class="card" style="overflow-x:auto">
+          <table class="table">
+            <thead><tr><th>Tracking</th><th>Cliente</th><th>Último escaneo</th><th>Días</th><th>Valor</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="card side" id="side"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"><i data-icon="check"></i><span id="toast-t"></span></div>
+
+<script>
+  const S = SAVIA;
+  const STATE = { search: 'Buscando', claim: 'Reclamo abierto', found: 'Encontrado', compensated: 'Indemnizado' };
+  let filter = 'open';
+  let sel = S.lost[0].id;
+  const money = function (n) { return '$ ' + n.toLocaleString('es-UY'); };
+  const ini = function (n) { return n.split(' ').map(function (p) { return p[0]; }).join(''); };
+  function isOpen(l) { return l.state === 'search' || l.state === 'claim'; }
+  function rows() { return S.lost.filter(function (l) { return filter === 'all' || (filter === 'open' ? isOpen(l) : !isOpen(l)); }); }
+  function tabs() {
+    const open = S.lost.filter(isOpen).length;
+    document.getElementById('k-open').textContent = open;
+    document.getElementById('k-val').textContent = money(S.lost.filter(isOpen).reduce(function (a, l) { return a + l.value; }, 0));
+    document.getElementById('ftabs').innerHTML = [['open', 'Abiertos', open], ['closed', 'Cerrados', S.lost.length - open], ['all', 'Todos', S.lost.length]].map(function (t) {
+      return '<button data-f="' + t[0] + '" class="' + (filter === t[0] ? 'on' : '') + '">' + t[1] + ' <span class="n">' + t[2] + '</span></button>';
+    }).join('');
+    document.querySelectorAll('#ftabs button').forEach(function (b) {
+      b.addEventListener('click', function () { filter = b.dataset.f; const r = rows(); if (!r.some(function (l) { return l.id === sel; })) sel = r.length ? r[0].id : null; draw(); });
+    });
+  }
+  function table() {
+    document.getElementById('rows').innerHTML = rows().map(function (l) {
+      return '<tr class="' + (l.id === sel ? 'sel' : '') + '" data-id="' + l.id + '">' +
+        '<td class="id">' + l.id + '<div style="margin-top:4px">' + UI.typeTag(l.type) + '</div></td>' +
+        '<td><div class="strong">' + l.client + '</div><div class="sub">' + l.addr + '</div></td>' +
+        '<td><div class="scan"><span class="si">' + UI.icon(l.lastScan.kind) + '</span><div><div style="font-size:13px;font-weight:500">' + l.lastScan.where + '</div><div class="sub mono">' + l.lastScanAt + '</div></div></div></td>' +
+        '<td><span class="days' + (l.days >= 5 && isOpen(l) ? ' hot' : '') + '">' + l.days + '</span></td>' +
+        '<td class="mono" style="font-weight:700;white-space:nowrap">' + money(l.value) + '<div class="sub">' + l.missing + ' de ' + l.pieces + ' bultos</div></td>' +
+        '<td style="white-space:nowrap"><span class="chip ' + l.state + '"><span class="d"></span>' + STATE[l.state] + '</span></td>' +
+        '<td><span class="avatar sm" title="Responsable: ' + l.owner + '">' + ini(l.owner) + '</span></td></tr>';
+    }).join('');
+    document.querySelectorAll('#rows tr').forEach(function (tr) { tr.addEventListener('click', function () { sel = tr.dataset.id; draw(); }); });
+  }
+  function side() {
+    const el = document.getElementById('side');
+    const l = S.lost.find(function (x) { return x.id === sel; });
+    if (!l) { el.innerHTML = '<div class="bd subtle">Sin extravíos en esta vista.</div>'; return; }
+    const d0 = parseInt(l.openedOn, 10);
+    const steps = [
+      { icon: 'file', t: 'Visita creada', s: (d0 - 1) + '/11 17:42 · importación Excel', k: 'done' },
+      { icon: l.type === 'pickup' ? 'pickup' : 'warehouse', t: l.type === 'pickup' ? 'Retiro en origen' : 'Recibido en Depósito Central', s: (d0 - 1) + '/11 19:05 · ' + l.pieces + ' bultos escaneados', k: 'done' },
+      { icon: l.lastScan.kind, t: l.lastScan.where, s: l.lastScanAt + ' · ' + l.lastScan.who + ' · último escaneo', k: 'on' },
+      { icon: 'alert', t: 'No escaneado en el paso siguiente', s: l.missing + ' de ' + l.pieces + ' bultos sin registro', k: 'fail' },
+      { icon: l.state === 'found' ? 'check' : l.state === 'compensated' ? 'dollar' : 'search', t: l.state === 'found' ? 'Encontrado y reenviado' : l.state === 'compensated' ? 'Indemnizado al cliente · ' + money(l.value) : 'Resolución pendiente', s: isOpen(l) ? 'Abierto hace ' + l.days + ' días' : 'Cerrado', k: isOpen(l) ? 'todo' : 'done' },
+    ];
+    const tl = steps.map(function (s) {
+      return '<div class="tl-item ' + s.k + '"><span class="tl-dot">' + UI.icon(s.icon) + '</span><div><div class="tl-t">' + s.t + '</div><div class="tl-s">' + s.s + '</div></div></div>';
+    }).join('');
+    const checks = [['Buscar en depósito (estanterías y zona de despacho)', true], ['Consultar al conductor · ' + l.driver, true], ['Revisar el vehículo de ' + l.route, l.days > 2], ['Confirmar con el destinatario que no lo recibió', l.state === 'claim' || !isOpen(l)]];
+    el.innerHTML = '<div class="hd"><div class="row"><span class="mono" style="font-weight:700;font-size:17px">' + l.id + '</span>' + UI.typeTag(l.type) + '<span class="spacer"></span><span class="chip ' + l.state + '"><span class="d"></span>' + STATE[l.state] + '</span></div>' +
+      '<div style="font-weight:700;margin-top:8px">' + l.client + '</div><div class="subtle" style="font-size:12px">' + l.addr + ' · ' + l.contact + '</div>' +
+      '<div class="row" style="gap:16px;margin-top:12px;font-size:12px"><span><span class="subtle">Bultos</span> <b class="mono">' + l.missing + '/' + l.pieces + '</b></span><span><span class="subtle">Valor</span> <b class="mono">' + money(l.value) + '</b></span><span><span class="subtle">Abierto</span> <b class="mono">' + l.openedOn + '</b></span></div></div>' +
+      '<div class="bd"><div class="lastscan"><span class="si">' + UI.icon(l.lastScan.kind) + '</span><div><div class="meta" style="font-size:10px;color:var(--on-dark-muted)">Último escaneo conocido</div><div style="font-weight:700">' + l.lastScan.where + '</div><div class="mono" style="font-size:11px;color:#CFCFCF">' + l.lastScanAt + ' · ' + l.lastScan.who + '</div></div></div>' +
+      '<div class="meta" style="margin:18px 0 10px">Trazabilidad</div><div class="tl">' + tl + '</div>' +
+      '<div class="meta" style="margin:16px 0 4px">Pasos de búsqueda</div><div class="steps">' + checks.map(function (c) {
+        return '<div class="st' + (c[1] ? ' done' : '') + '"><span class="check' + (c[1] ? ' on' : '') + '"></span><span>' + c[0] + '</span></div>'; }).join('') + '</div>' +
+      (isOpen(l) ? '<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:16px"><button class="btn btn-primary" style="grid-column:1/-1" id="found">' + UI.icon('check', 'sm') + 'Marcar como encontrado</button>' +
+        '<button class="btn btn-ghost btn-sm">' + UI.icon('message', 'sm') + 'Avisar al cliente</button><button class="btn btn-ghost btn-sm">' + UI.icon('file', 'sm') + (l.state === 'claim' ? 'Ver reclamo' : 'Abrir reclamo') + '</button></div>' : '') +
+      '</div>';
+    const f = document.getElementById('found');
+    if (f) f.addEventListener('click', function () {
+      l.state = 'found';
+      toast(l.id + ' marcado como encontrado · vuelve a Planificar para reenviarse');
+      draw();
+    });
+  }
+  function toast(t) {
+    document.getElementById('toast-t').textContent = t;
+    const el = document.getElementById('toast');
+    el.classList.add('on');
+    setTimeout(function () { el.classList.remove('on'); }, 3200);
+  }
+  function draw() { tabs(); table(); side(); }
+  draw();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

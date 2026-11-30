@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direcciones conocidas · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .layout { display: grid; grid-template-columns: 430px 1fr; width: 100%; height: 100%; }
+    .pl { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--mid); cursor: pointer; align-items: center; }
+    .pl:hover { background: #FAFAFA; }
+    .pl.sel { background: #FFF8E1; box-shadow: inset 3px 0 0 #F2A900; }
+    .pl .ico { width: 34px; height: 34px; border-radius: 10px; background: #FFF3CC; color: #F2A900; display: grid; place-items: center; position: relative; }
+    .pl .ico svg { fill: currentColor; stroke: none; }
+    .pl .ico .lk { position: absolute; right: -5px; bottom: -5px; width: 16px; height: 16px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+    .pl .ico .lk .ic { width: 9px; height: 9px; }
+    .pl .ico .lk svg { fill: none; stroke: currentColor; }
+    .pl .t { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl .a { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl .n { text-align: right; font-size: 11px; color: var(--ink-3); }
+    .pl .n b { display: block; font-family: var(--mono); font-size: 15px; color: #000; }
+    .vh { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-family: var(--mono); font-size: 10px; font-weight: 700; border: 1.5px solid; }
+    .detail { right: 76px; top: 16px; bottom: 16px; width: 380px; background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-2); display: flex; flex-direction: column; overflow: hidden; }
+    .detail .hd { padding: 18px 20px 14px; border-bottom: 1px solid var(--mid); }
+    .detail .bd { flex: 1; overflow: auto; padding: 4px 20px 16px; }
+    .detail .ft { padding: 14px 20px; border-top: 1px solid var(--mid); display: flex; gap: 8px; }
+    .kv { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--mid); font-size: 13px; }
+    .kv:last-child { border-bottom: 0; }
+    .kv > .ic { color: var(--ink-3); margin-top: 1px; }
+    .kv .l { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+    .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--gris); border-radius: var(--r-md); margin: 14px 0 4px; }
+    .stats3 > div { padding: 10px 12px; }
+    .stats3 > div + div { border-left: 1px solid var(--high); }
+    .stats3 .v { font-family: var(--mono); font-weight: 700; font-size: 17px; }
+    .note { background: #FFF8E1; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #5C4300; }
+    .verif { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; }
+    .verif .ic { width: 14px; height: 14px; }
+    .today-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--gris); font-size: 12px; }
+    .today-row + .today-row { margin-top: 6px; }
+    .mapkey { left: 16px; top: 16px; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="direcciones"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Operación</div>
+        <h1>Direcciones conocidas</h1>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost"><i data-icon="upload" class="sm"></i>Importar</button>
+      <button class="btn btn-dark"><i data-icon="plus" class="sm"></i>Nueva dirección</button>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content flush">
+      <div class="layout">
+        <div class="panel">
+          <div class="panel-head">
+            <label class="input filled" style="height:40px"><i data-icon="search" class="sm"></i><input placeholder="Buscar por nombre, cliente o dirección"></label>
+            <div class="pill-tabs" style="margin-top:12px;width:100%;display:flex" id="filters"></div>
+            <div class="subtle" style="font-size:12px;margin-top:12px;line-height:1.45">Cuando la dirección de una visita coincide con una dirección conocida, la visita se marca con <span class="starbadge" style="vertical-align:-3px"><i data-icon="star" class="xs"></i></span> y usa su punto exacto, horario e instrucciones de acceso.</div>
+          </div>
+          <div class="panel-body" id="list"></div>
+        </div>
+        <div id="map" style="height:100%">
+          <div class="map-overlay map-key mapkey">
+            <span><span class="starbadge"><i data-icon="star"></i></span>Dirección conocida</span>
+            <span><span class="lockbadge"><i data-icon="lock"></i></span>En ruta base</span>
+          </div>
+          <div class="map-overlay detail" id="detail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const S = SAVIA;
+  const winById = {};
+  S.windows.forEach(function (w) { winById[w.id] = w; });
+  let filter = 'all';
+  let sel = S.places[0].id;
+  const VERIF = {
+    verified: ['check', 'Verificada en campo', 'var(--success)'],
+    adjusted: ['pin', 'Punto ajustado a mano', 'var(--violeta-d)'],
+    geocoded: ['alert', 'Geocodificada · sin verificar', '#B25A00'],
+  };
+  function vhChip(id) {
+    const w = winById[id];
+    if (!w) return '<span class="vh" style="color:var(--ink-3);border-color:var(--high)">Fuera de zona</span>';
+    return '<span class="vh" style="color:' + w.ink + ';border-color:' + w.ink + ';background:' + w.hex + '1F">' + w.id + '</span>';
+  }
+  function vhChips(p) { return p.vhs.length ? p.vhs.map(vhChip).join('') : vhChip(null); }
+  function visible() {
+    return S.places.filter(function (p) {
+      if (filter === 'base') return p.fixed;
+      if (filter === 'today') return p.today.length > 0;
+      if (filter === 'unverified') return p.verif === 'geocoded';
+      return true;
+    });
+  }
+  function filters() {
+    const n = { all: S.places.length, base: S.places.filter(function (p) { return p.fixed; }).length,
+      today: S.places.filter(function (p) { return p.today.length; }).length, unverified: S.places.filter(function (p) { return p.verif === 'geocoded'; }).length };
+    document.getElementById('filters').innerHTML = [['all', 'Todas'], ['today', 'Hoy'], ['base', 'Ruta base'], ['unverified', 'A verificar']].map(function (f) {
+      return '<button style="flex:1;padding:0 6px;font-size:13px;justify-content:center" class="' + (filter === f[0] ? 'on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' <span class="n">' + n[f[0]] + '</span></button>';
+    }).join('');
+    document.querySelectorAll('#filters button').forEach(function (b) {
+      b.addEventListener('click', function () { filter = b.dataset.f; const v = visible(); if (!v.some(function (p) { return p.id === sel; })) sel = v.length ? v[0].id : null; draw(); });
+    });
+  }
+  function list() {
+    document.getElementById('list').innerHTML = visible().map(function (p) {
+      return '<div class="pl' + (p.id === sel ? ' sel' : '') + '" data-id="' + p.id + '">' +
+        '<span class="ico">' + UI.icon('star', 'sm') + (p.fixed ? '<span class="lk">' + UI.icon('lock') + '</span>' : '') + '</span>' +
+        '<span style="min-width:0"><div class="t">' + p.name + '</div><div class="a">' + p.addr + ' · ' + p.kind + '</div>' +
+        '<div class="row" style="gap:6px;margin-top:5px">' + vhChips(p) + '<span class="chip outline" style="height:18px;font-size:10px;padding:0 7px;gap:3px">' + UI.icon('clock', 'xs') + '<span class="mono">' + p.service + ' min</span></span>' +
+        (p.verif === 'geocoded' ? '<span class="chip late" style="height:18px;font-size:10px;padding:0 7px">Sin verificar</span>' : '') + '</div></span>' +
+        '</div>';
+    }).join('');
+    document.querySelectorAll('.pl').forEach(function (r) {
+      r.addEventListener('click', function () { sel = r.dataset.id; draw(); });
+    });
+  }
+  function detail() {
+    const d = document.getElementById('detail');
+    const p = S.places.find(function (x) { return x.id === sel; });
+    if (!p) { d.style.display = 'none'; return; }
+    d.style.display = 'flex';
+    const v = VERIF[p.verif];
+    const today = p.today.map(function (st) {
+      const rt = S.routes.find(function (r) { return r.stops.indexOf(st) >= 0; });
+      return '<div class="today-row"><span class="rnum" style="width:22px;height:22px;font-size:10px;background:' + rt.hex + ';color:' + rt.text + (st.fixed ? ';border-radius:7px' : '') + '">' + st.seq + '</span>' +
+        '<span style="flex:1;min-width:0"><b>' + st.client + '</b> ' + UI.typeTag(st.type) + '<div class="subtle mono" style="font-size:11px">' + st.id + ' · ' + rt.driver.split(' ')[0] + '</div></span>' +
+        '<b class="mono">' + st.eta + '</b></div>';
+    }).join('');
+    d.innerHTML = '<div class="hd"><div class="row" style="align-items:flex-start"><span class="pl" style="display:contents"><span class="ico" style="width:40px;height:40px;border-radius:12px;background:#FFF3CC;color:#F2A900;display:grid;place-items:center">' + UI.icon('star') + '</span></span>' +
+      '<div style="flex:1;min-width:0"><div class="mono subtle" style="font-size:11px">' + p.id + '</div><div style="font-weight:700;font-size:17px;line-height:1.25">' + p.name + '</div>' +
+      '<div class="row" style="gap:6px;margin-top:6px"><span class="chip outline" style="height:22px">' + p.kind + '</span>' + vhChips(p) + (p.fixed ? '<span class="tag fixed">' + UI.icon('lock', 'xs') + 'Ruta base</span>' : '') + '</div></div>' +
+      '<button class="icon-btn" style="width:32px;height:32px" onclick="sel=null;draw()">' + UI.icon('x', 'sm') + '</button></div>' +
+      '<div class="stats3"><div><div class="meta" style="font-size:10px">Visitas 30 d</div><div class="v">' + p.visits30 + '</div></div>' +
+      '<div><div class="meta" style="font-size:10px">Éxito</div><div class="v">' + p.ok.toFixed(1) + '<span style="font-size:11px">%</span></div></div>' +
+      '<div><div class="meta" style="font-size:10px">Última visita</div><div class="v">' + p.last + '</div></div></div></div>' +
+      '<div class="bd">' +
+      '<div class="kv">' + UI.icon('pin', 'sm') + '<div><div class="l">Dirección</div><b>' + p.addr + '</b>, Montevideo' + (p.verif === 'verified' ? '' : '<div class="verif" style="color:' + v[2] + ';margin-top:3px">' + UI.icon(v[0]) + v[1] + '</div>') + '</div></div>' +
+      '<div class="kv">' + UI.icon('clock', 'sm') + '<div style="flex:1"><div class="l">Tiempo previsto de parada</div><div class="row" style="gap:10px;margin-top:2px"><span class="input" style="width:96px;height:34px;padding:0 10px"><input class="mono" value="' + p.service + '" style="text-align:right;font-weight:700"><span style="font-size:12px">min</span></span>' +
+      '<span class="subtle" style="font-size:12px;line-height:1.35">Se usa al planificar en lugar de los <span class="mono" style="white-space:nowrap">6 min</span> por defecto</span></div></div></div>' +
+      '<div class="kv">' + UI.icon('calendar', 'sm') + '<div><div class="l">Horario de atención</div>' + p.hours + '</div></div>' +
+      '<div class="kv">' + UI.icon('user', 'sm') + '<div><div class="l">Contacto · cliente ' + p.client + '</div>' + p.contact + ' · <span class="mono">' + p.phone + '</span></div></div>' +
+      '<div class="kv">' + UI.icon('message', 'sm') + '<div style="min-width:0"><div class="l" style="margin-bottom:5px">Instrucciones para el conductor</div><div class="note">' + p.access + '</div></div></div>' +
+      '<div class="kv">' + UI.icon('route', 'sm') + '<div style="min-width:0"><div class="l" style="margin-bottom:6px">Visitas de hoy</div>' + (today || '<span class="subtle">Sin visitas programadas hoy · última el <span class="mono">' + p.last + '</span></span>') + '</div></div>' +
+      '</div>' +
+      '<div class="ft"><button class="btn btn-ghost btn-sm" style="flex:1">' + UI.icon('edit', 'sm') + 'Editar</button>' +
+      '<button class="btn btn-ghost btn-sm" style="flex:1">' + UI.icon('target', 'sm') + 'Ajustar punto</button>' +
+      (p.fixed ? '<a class="btn btn-dark btn-sm" style="flex:1" href="planificar.html">' + UI.icon('lock', 'sm') + 'Ver ruta base</a>'
+        : '<a class="btn btn-dark btn-sm" style="flex:1" href="visitas.html">' + UI.icon('pin', 'sm') + 'Ver visitas</a>') + '</div>';
+  }
+  function drawMap() {
+    const m = document.getElementById('map');
+    m.querySelectorAll('svg.map-svg, .map-ctrl, .map-scale').forEach(function (n) { n.remove(); });
+    SaviaMap.render(m, { places: visible(), selectedPlace: sel, view: [0, 30, 1000, 640] });
+  }
+  function draw() { filters(); list(); detail(); drawMap(); }
+  draw();
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>

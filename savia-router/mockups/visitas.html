@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXDT4H3J');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visitas · Savia Router</title>
+  <link rel="stylesheet" href="assets/savia.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/map.js"></script>
+  <style>
+    .filters { display: flex; gap: 10px; align-items: center; padding: 16px 20px; flex-wrap: wrap; }
+    .tablewrap { overflow: auto; max-height: calc(100vh - 68px - 24px - 40px - 78px); }
+    .table td.id a { font-family: var(--mono); font-weight: 700; color: var(--violeta); }
+    .table td.id a:hover { text-decoration: underline; }
+    .more td { text-align: center; color: var(--ink-3); font-size: 12px; padding: 14px; }
+    .more .spin { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--high); border-top-color: var(--violeta); vertical-align: -2px; margin-right: 8px; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .bulk { position: fixed; left: calc(var(--sidebar-w) + 50%); transform: translateX(calc(-50% - var(--sidebar-w) / 2)); bottom: 28px; background: #000; color: #fff; border-radius: 16px; padding: 10px 10px 10px 18px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-2); z-index: 10; }
+    .bulk .btn { height: 36px; }
+    .bulk .btn-ghost { background: #1A1A1A; color: #fff; border-color: #2A2A2A; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXDT4H3J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="app">
+  <aside class="sidebar" data-active="visitas"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">Operación</div>
+        <h1>Visitas</h1>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost"><i data-icon="upload" class="sm"></i>Importar Excel</button>
+      <button class="btn btn-dark"><i data-icon="plus" class="sm"></i>Nueva visita</button>
+      <span data-topbar-tools></span>
+    </header>
+
+    <section class="content">
+      <div class="card" style="overflow:hidden">
+        <div style="padding:0 20px">
+          <div class="underline-tabs" id="tabs"></div>
+        </div>
+        <div class="filters">
+          <label class="input filled" style="width:300px;height:40px"><i data-icon="search" class="sm"></i><input placeholder="Buscar por tracking, cliente, dirección o teléfono"></label>
+          <span class="select"><i data-icon="calendar" class="sm"></i><span class="mono">26/11/2026</span><i data-icon="chevD" class="sm"></i></span>
+          <span class="select">Tipo: Todos<i data-icon="chevD" class="sm"></i></span>
+          <span class="select">Ruta: Todas<i data-icon="chevD" class="sm"></i></span>
+                    <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm"><i data-icon="sliders" class="sm"></i>Columnas</button>
+          <button class="btn btn-ghost btn-sm"><i data-icon="download" class="sm"></i>CSV</button>
+        </div>
+        <div class="tablewrap scroll-thin">
+          <table class="table">
+            <thead><tr>
+              <th style="width:44px"><span class="check partial"></span></th>
+              <th>Tracking</th><th>Tipo</th><th>Cliente / contacto</th><th>Dirección</th><th>Ventana</th><th>Ruta</th><th>ETA</th><th>Estado</th><th></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bulk">
+  <span class="mono" style="color:var(--lima);font-weight:700">2</span><span style="margin-right:8px">seleccionadas</span>
+  <button class="btn btn-ghost btn-sm"><i data-icon="x" class="sm"></i>Desasignar de la ruta</button>
+  <button class="btn btn-ghost btn-sm"><i data-icon="calendar" class="sm"></i>Reprogramar</button>
+  <button class="btn btn-ghost btn-sm"><i data-icon="file" class="sm"></i>Etiquetas</button>
+  <button class="icon-btn" style="color:#fff;width:36px;height:36px"><i data-icon="x" class="sm"></i></button>
+</div>
+
+<script>
+  const S = SAVIA;
+  const all = S.allStops.slice().sort(function (a, b) { return a.etaMin - b.etaMin; });
+  const count = function (st) { return all.filter(function (s) { return s.status === st; }).length; };
+  document.getElementById('tabs').innerHTML = [
+    ['Todas', all.length, true], ['Programadas', count('programmed')], ['En camino', count('route')],
+    ['Completadas', count('done')], ['Fallidas', count('failed')], ['Sin asignar', 64]
+  ].map(function (t) { return '<button class="' + (t[2] ? 'on' : '') + '">' + t[0] + ' <span class="n">' + t[1] + '</span></button>'; }).join('');
+
+  // Show a representative slice: some done, the in-route ones, then upcoming
+  const rows = all.filter(function (s) { return s.status !== 'programmed'; }).slice(-12).concat(all.filter(function (s) { return s.status === 'programmed'; }).slice(0, 8));
+  document.getElementById('rows').innerHTML = rows.map(function (s, i) {
+    const sel = i === 3 || i === 5;
+    const r = s.route;
+    return '<tr class="' + (sel ? 'sel' : '') + '">' +
+      '<td><span class="check' + (sel ? ' on' : '') + '"></span></td>' +
+      '<td class="id"><a href="visita-detalle.html">' + s.id + '</a></td>' +
+      '<td>' + UI.typeTag(s.type) + '</td>' +
+      '<td><div class="strong">' + s.client + '</div><div class="sub">' + s.contact + '</div></td>' +
+      '<td><div>' + s.addr + '</div><div class="sub">Montevideo · ' + r.zone.split(' · ')[s.seq % 2] + '</div></td>' +
+      '<td class="mono" style="font-size:12px">' + s.window + '</td>' +
+      '<td><span class="row" style="gap:8px"><span class="rnum" style="width:22px;height:22px;font-size:10px;background:' + r.hex + ';color:' + r.text + '">' + s.seq + '</span><span style="font-size:13px">' + r.driver.split(' ')[0] + '</span></span></td>' +
+      '<td class="mono" style="font-weight:700">' + (s.status === 'done' ? '<span class="subtle" style="font-weight:400">' + s.eta + '</span>' : s.eta) + '</td>' +
+      '<td>' + UI.statusChip(r.status === 'late' && s.status === 'programmed' && s.seq < r.done + 4 ? 'late' : s.status) + '</td>' +
+      '<td><a class="icon-btn" style="width:32px;height:32px" href="visita-detalle.html">' + UI.icon('chevR', 'sm') + '</a></td></tr>';
+  }).join('') +
+    // Continuous table: near the end, the next rows load on their own
+    '<tr class="more"><td colspan="10"><span class="spin"></span>Cargando las próximas 20 visitas…</td></tr>';
+</script>
+<script src="anchors.js"></script>
+</body>
+</html>
