@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad — WhatsApp Business API</title>
+  <meta name="description" content="Cómo Asistente accede, usa, guarda y comparte los datos de WhatsApp Business a través de la API oficial de Meta.">
+  <link rel="canonical" href="https://app.softlogic.app/privacy-whatsapp.html">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #1c2430;
+      background: #f6f7f9;
+    }
+    header, main, footer { width: min(42rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { padding: 2.5rem 0 0.5rem; }
+    header p { margin: 0.25rem 0 0; color: #5c6778; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+    main {
+      background: #fff;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+      padding: 0.5rem 1.5rem 1.75rem;
+      margin-top: 1.25rem;
+    }
+    a { color: #0b57d0; }
+    ul { padding-left: 1.2rem; }
+    li + li { margin-top: 0.35rem; }
+    footer { padding: 1.25rem 0 2.5rem; color: #5c6778; font-size: 0.95rem; }
+    footer nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Política de privacidad</h1>
+    <p>Asistente · API de WhatsApp Business · Softlogic · Vigente desde el 1 de diciembre de 2026</p>
+  </header>
+  <main>
+    <h2>De qué se trata</h2>
+    <p>
+      Esta política explica qué datos de WhatsApp usa Asistente cuando se conecta a la
+      <a href="https://developers.facebook.com/docs/whatsapp">plataforma de WhatsApp Business de Meta</a>
+      (Cloud API): el número de la empresa, las plantillas, los mensajes con botones y los mensajes que llegan por el webhook.
+    </p>
+    <p>
+      Asistente es una aplicación de Softlogic, publicada en
+      <a href="https://app.softlogic.app/">https://app.softlogic.app/</a>.
+      Corre en el servidor de quien la instala. Quien conecta el número es el responsable de los mensajes de sus contactos.
+      Softlogic proporciona el programa. Los datos de Google están en la
+      <a href="https://app.softlogic.app/privacy.html">política de privacidad de Google</a>.
+    </p>
+
+    <h2>Qué datos se usan</h2>
+    <p>Al conectar la cuenta de WhatsApp Business, Asistente recibe y guarda:</p>
+    <ul>
+      <li><strong>La cuenta.</strong> El identificador del número, el identificador de la cuenta de WhatsApp Business, el número en formato internacional, el nombre verificado del negocio y el token de acceso. El token queda solo en el servidor. La app del teléfono no lo muestra de nuevo.</li>
+      <li><strong>Plantillas.</strong> Nombre, idioma, categoría, texto, botones, ejemplos y el estado de revisión de Meta (en revisión, aprobada o rechazada).</li>
+      <li><strong>Mensajes que salen por la API.</strong> El número de destino, el texto, los botones de respuesta o la plantilla enviada, la hora y el identificador que devuelve WhatsApp. También los avisos de entregado y leído de esos mensajes.</li>
+      <li><strong>Mensajes que llegan por el webhook.</strong> El número de quien escribe, el texto, la opción que eligió en un botón o en una lista, la hora y el identificador del mensaje.</li>
+    </ul>
+    <p>
+      Un mensaje con botones de respuesta solo se envía dentro de las 24 horas desde el último mensaje de esa persona.
+      Fuera de esa ventana se usa una plantilla ya aprobada por Meta.
+    </p>
+
+    <h2>Para qué se usan</h2>
+    <ul>
+      <li>Mostrar en la app el mismo chat de ese número y dejar constancia de lo que se envió.</li>
+      <li>Crear, listar y borrar plantillas, y enviarlas a un chat cuando quien opera la cuenta lo pide.</li>
+      <li>Enviar un mensaje con botones y registrar la respuesta de la otra persona.</li>
+      <li>Confirmar que el número de la API es el mismo que ya está vinculado en Asistente. Si no coinciden, no se envía nada.</li>
+      <li>Si quien opera la cuenta le asigna ese chat a una tarea del asistente, el texto necesario para esa tarea se le pasa al proveedor de IA que eligió.</li>
+    </ul>
+    <p>
+      Esos datos no se venden, no se usan para publicidad y no se usan para entrenar modelos.
+      Asistente no pide la lista de contactos de WhatsApp ni el contenido de otros números a través de esta API.
+    </p>
+
+    <h2>Dónde se guardan</h2>
+    <ul>
+      <li>El token, los identificadores y el token de verificación del webhook quedan en el servidor donde corre Asistente, en un archivo de esa instalación.</li>
+      <li>El texto de los mensajes enviados y de las respuestas queda en el historial de chats de ese mismo servidor, junto con el resto de la conversación de ese número.</li>
+      <li>Por defecto se conservan hasta 3000 mensajes por chat. Si el chat está configurado en 7 días, lo más viejo se borra solo, una vez por hora.</li>
+      <li>Las plantillas aprobadas también quedan en la cuenta de WhatsApp Business, en Meta, hasta que se borran desde la app o desde el administrador de Meta.</li>
+    </ul>
+
+    <h2>Con quién se comparten</h2>
+    <ul>
+      <li><strong>Meta</strong> (WhatsApp). Todo envío, plantilla y webhook pasa por la API de WhatsApp. Meta trata esos datos según su propia política y las condiciones de la plataforma de WhatsApp Business.</li>
+      <li><strong>El proveedor de IA que elige quien opera la cuenta</strong> (Anthropic, OpenAI o xAI), y solo si ese chat entra en una tarea. Recibe el texto necesario para la tarea. No recibe el token de WhatsApp.</li>
+      <li><strong>Firebase</strong> (Google), si las notificaciones del teléfono están encendidas. Puede recibir el aviso de un mensaje nuevo de ese chat. No recibe el token ni el historial completo.</li>
+    </ul>
+    <p>No se comparten con otros terceros. Quien opera el servidor puede ver los mensajes porque el programa corre en su máquina.</p>
+
+    <h2>Quién escribe a ese número</h2>
+    <p>
+      Si le escribís al número de WhatsApp conectado a Asistente, quien administra ese número recibe tu teléfono, tu mensaje y la opción que elijas en un botón.
+      Lo usa para responderte y para llevar esa conversación.
+      Para pedir una copia o el borrado de tus mensajes, escribinle a ese mismo número o al contacto que el negocio publique.
+      Meta también ofrece vías propias para los datos que WhatsApp guarda.
+    </p>
+    <p>Asistente no está dirigido a menores. No se buscan ni se guardan a propósito datos de niños.</p>
+
+    <h2>Cuánto tiempo y cómo se corta el acceso</h2>
+    <p>
+      El token permanece hasta que se reemplaza o se borra la configuración de la API en el servidor.
+      Los mensajes siguen la retención del chat, descrita arriba.
+      Borrar una plantilla la da de baja en Meta.
+      Desinstalar Asistente o borrar el volumen de datos del servidor elimina la copia local. Lo que ya está en Meta sigue ahí hasta que se borra en WhatsApp Business o vence según las reglas de Meta.
+    </p>
+
+    <h2>Seguridad</h2>
+    <p>
+      El token de la API no viaja al teléfono. El webhook comprueba el token de verificación que se configuró al darlo de alta en Meta.
+      La app habla con el servidor con un token propio, y fuera de la red local corresponde usar HTTPS.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>Si esta política cambia, la versión nueva se publica en esta misma dirección con la fecha actualizada.</p>
+
+    <h2>Contacto</h2>
+    <p>
+      Para esta política, usá el correo de soporte que figura en la ficha de la app de Meta y en
+      <a href="https://app.softlogic.app/">app.softlogic.app</a>.
+      Si escribiste a un número atendido con Asistente, el pedido sobre tus mensajes se lo hacés a quien administra ese número.
+    </p>
+  </main>
+  <footer>
+    <nav>
+      <a href="https://app.softlogic.app/">Inicio</a>
+      <a href="https://app.softlogic.app/privacy.html">Privacidad de Google</a>
+      <a href="https://app.softlogic.app/terms.html">Términos del servicio</a>
+    </nav>
+  </footer>
+</body>
+</html>
