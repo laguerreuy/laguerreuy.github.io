@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · pawer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #F4F6F8;
+    color: #121A23;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  header, main, footer { width: min(720px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 28px 0 0; }
+  header a { color: #0B6E66; font-weight: 600; text-decoration: none; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 20px 0 8px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { color: #3A4450; }
+  a { color: #0B6E66; }
+  ul { padding-left: 1.2rem; }
+  .updated { color: #55606C; font-size: 14px; margin: 0; }
+  footer { padding: 28px 0 48px; font-size: 14px; color: #55606C; }
+</style>
+</head>
+<body>
+<header><a href="/pawer">pawer</a></header>
+<main>
+  <h1>Política de privacidad</h1>
+  <p class="updated">Vigente desde el 2 de diciembre de 2026.</p>
+  <p>pawer es el sistema que una veterinaria usa para su directorio, su teléfono y sus mensajes. Esta política explica qué datos se usan y para qué. El contacto es <a href="mailto:leomailprivado@gmail.com">leomailprivado@gmail.com</a>.</p>
+
+  <h2>Cuenta de quien entra a pawer</h2>
+  <p>Si entrás con Google, pawer recibe de Google tu nombre, tu correo y, si existe, la foto de perfil. Sirven para identificarte dentro de la veterinaria a la que pertenecés. Si entrás con correo y contraseña, guardamos ese correo y el nombre que cargue la clínica.</p>
+
+  <h2>Contactos de Google</h2>
+  <p>Una veterinaria puede conectar una cuenta de Google para sincronizar la libreta. Esa conexión es aparte del inicio de sesión y la autoriza alguien de la clínica con permiso para editar el directorio. Al autorizarla, Google nos da acceso a los contactos de esa cuenta. Usamos estos datos:</p>
+  <ul>
+    <li>El correo de la cuenta conectada, para mostrar cuál está vinculada.</li>
+    <li>Nombre, teléfonos y correo de cada contacto, para detectar personas que están en Google y todavía no están en el directorio.</li>
+    <li>Los datos del directorio que la clínica ya cargó (nombre de la persona, teléfonos, correo, nombre de la familia, mascotas y dirección), para escribir o actualizar un contacto por persona en esa cuenta de Google.</li>
+  </ul>
+  <p>El fin es uno: que los teléfonos vinculados a esa cuenta muestren la libreta de la clínica, y que la clínica vea los contactos de Google que aún no son clientes. pawer guarda en sus servidores un token de actualización para poder sincronizar sin pedir la contraseña de nuevo. Ese token no se muestra en la aplicación.</p>
+  <p>Al desconectar la cuenta, se borra el token y se deja de sincronizar. Los contactos que ya se habían escrito en Google permanecen en esa cuenta hasta que alguien los borre desde Google.</p>
+  <p>El uso de los datos recibidos de las APIs de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, incluidos los requisitos de Limited Use. Esos datos se usan solo para esta sincronización de la veterinaria. No se venden, no se usan para publicidad, no se usan para evaluar crédito y no se transfieren a terceros salvo lo necesario para operar el servicio, o si la ley lo exige.</p>
+
+  <h2>Datos de la clínica</h2>
+  <p>La veterinaria carga en pawer los datos de su trabajo: familias, personas, teléfonos, direcciones, mascotas, turnos, llamadas del teléfono de la clínica y mensajes. Esos datos pertenecen a la clínica y se usan para prestarle el servicio. pawer no los usa para otra cosa.</p>
+
+  <h2>Dónde se guardan</h2>
+  <p>Los datos se guardan en Google Cloud, a través de Firebase (Authentication, Cloud Firestore y Cloud Functions), en el proyecto de pawer. El acceso está limitado al personal de cada clínica y a quien administra la plataforma.</p>
+
+  <h2>Cuánto tiempo</h2>
+  <p>Los datos de una clínica se conservan mientras la clínica usa pawer. El token de Google se borra al desconectar la cuenta. Podés pedir el borrado de tu usuario de pawer escribiendo al correo de arriba.</p>
+
+  <h2>Cambios</h2>
+  <p>Si esta política cambia, la versión nueva se publica en esta misma dirección.</p>
+</main>
+<footer>pawer · <a href="/pawer">softlogic.app/pawer</a></footer>
+</body>
+</html>
